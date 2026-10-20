@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import NewsletterLayout from '@/Layouts/NewsletterLayout';
+import Pagination from '@/Components/Pagination';
 import {
     Send,
     Plus,
@@ -286,6 +287,8 @@ export default function CampaignsIndex({ campaigns, filters }) {
                         })
                     )}
                 </div>
+
+                <Pagination pagination={campaigns} label="campaigns" className="bg-slate-900/80 border border-slate-800 rounded-2xl shadow-xl" />
             </div>
 
             {/* Save Campaign as Template Modal */}

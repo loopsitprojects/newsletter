@@ -1,6 +1,7 @@
 import React from 'react';
 import { Head } from '@inertiajs/react';
 import NewsletterLayout from '@/Layouts/NewsletterLayout';
+import Pagination from '@/Components/Pagination';
 import { History, Clock, User, ShieldCheck } from 'lucide-react';
 
 export default function ActivityLogsIndex({ logs }) {
@@ -47,6 +48,8 @@ export default function ActivityLogsIndex({ logs }) {
                             </tbody>
                         </table>
                     </div>
+
+                    <Pagination pagination={logs} label="activity logs" />
                 </div>
             </div>
         </NewsletterLayout>

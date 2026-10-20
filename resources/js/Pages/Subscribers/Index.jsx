@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import NewsletterLayout from '@/Layouts/NewsletterLayout';
+import Pagination from '@/Components/Pagination';
 import {
     Users,
     Search,
@@ -291,28 +292,8 @@ export default function SubscribersIndex({ subscribers, groups, filters }) {
                         </table>
                     </div>
 
-                    {/* Pagination links */}
-                    {subscribers.links && subscribers.links.length > 3 && (
-                        <div className="p-4 border-t border-slate-800 flex items-center justify-between">
-                            <span className="text-xs text-slate-400">
-                                Showing {subscribers.from} to {subscribers.to} of {subscribers.total}
-                            </span>
-                            <div className="flex space-x-1">
-                                {subscribers.links.map((link, idx) => (
-                                    <Link
-                                        key={idx}
-                                        href={link.url || '#'}
-                                        dangerouslySetInnerHTML={{ __html: link.label }}
-                                        className={`px-3 py-1 rounded-lg text-xs font-semibold ${
-                                            link.active
-                                                ? 'bg-indigo-600 text-white'
-                                                : 'bg-slate-800 text-slate-400 hover:text-white'
-                                        } ${!link.url && 'opacity-50 pointer-events-none'}`}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-                    )}
+                    {/* Pagination */}
+                    <Pagination pagination={subscribers} label="subscribers" />
                 </div>
             </div>
 

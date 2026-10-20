@@ -12,7 +12,8 @@ class ActivityLogController extends Controller
     {
         $logs = ActivityLog::with('user')
             ->orderBy('created_at', 'desc')
-            ->paginate(20);
+            ->paginate(20)
+            ->withQueryString();
 
         return Inertia::render('ActivityLogs/Index', [
             'logs' => $logs,

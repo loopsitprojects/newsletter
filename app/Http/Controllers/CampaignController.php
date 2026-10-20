@@ -7,11 +7,11 @@ use App\Models\ActivityLog;
 use App\Models\Campaign;
 use App\Models\CampaignLog;
 use App\Models\EmailTemplate;
-use App\Models\Subscriber;
 use App\Models\SubscriberGroup;
+use App\Services\CampaignDeliveryService;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -107,34 +107,73 @@ class CampaignController extends Controller
         if ($validated['action'] === 'send_now') {
             $this->dispatchCampaign($campaign);
 
-            return redirect()->route('campaigns.show', $campaign->id)->with('success', 'Campaign emails queued in batches of 50!');
+            return redirect()->route('campaigns.show', $campaign->id)->with('success', 'Campaign dispatched! The first 50 emails are sent now, and remaining emails will automatically send at 50 emails per hour.');
         }
 
         return redirect()->route('campaigns.index')->with('success', 'Campaign saved successfully.');
     }
 
-    public function show(Campaign $campaign): Response
+    public function show(Request $request, Campaign $campaign): Response
     {
         $campaign->load(['template', 'group']);
         $campaign->content_html = self::normalizeMediaUrls($campaign->content_html);
 
-        $logs = CampaignLog::with('subscriber')
-            ->where('campaign_id', $campaign->id)
-            ->orderBy('updated_at', 'desc')
-            ->paginate(15);
+        $query = CampaignLog::with('subscriber')
+            ->where('campaign_id', $campaign->id);
+
+        if ($request->filled('status') && $request->status !== 'all') {
+            if ($request->status === 'opened') {
+                $query->whereNotNull('opened_at');
+            } elseif ($request->status === 'clicked') {
+                $query->whereNotNull('clicked_at');
+            } else {
+                $query->where('status', $request->status);
+            }
+        }
+
+        if ($request->filled('search')) {
+            $search = trim($request->search);
+            $query->whereHas('subscriber', function ($q) use ($search) {
+                $q->where('email', 'like', "%{$search}%")
+                    ->orWhere('first_name', 'like', "%{$search}%")
+                    ->orWhere('last_name', 'like', "%{$search}%");
+            });
+        }
+
+        $perPage = (int) $request->input('per_page', 25);
+        if ($perPage <= 0 || $perPage > 200) {
+            $perPage = 25;
+        }
+
+        $logs = $query->orderBy('updated_at', 'desc')
+            ->paginate($perPage)
+            ->withQueryString();
 
         // Count queued, sent, and failed logs for queue monitoring
         $queuedCount = CampaignLog::where('campaign_id', $campaign->id)->where('status', 'queued')->count();
         $failedCount = CampaignLog::where('campaign_id', $campaign->id)->where('status', 'failed')->count();
 
+        $latestSentAt = CampaignLog::where('campaign_id', $campaign->id)->whereNotNull('sent_at')->max('sent_at');
+        $nextBatchAt = null;
+        if ($queuedCount > 0 && $latestSentAt) {
+            $nextBatchAt = Carbon::parse($latestSentAt)->addHour()->toIso8601String();
+        }
+
         $campaignData = array_merge($campaign->toArray(), [
             'queued_count' => $queuedCount,
             'failed_count' => $failedCount,
+            'latest_sent_at' => $latestSentAt ? Carbon::parse($latestSentAt)->toIso8601String() : null,
+            'next_batch_at' => $nextBatchAt,
         ]);
 
         return Inertia::render('Campaigns/Show', [
             'campaign' => $campaignData,
             'logs' => $logs,
+            'filters' => [
+                'status' => $request->input('status', 'all'),
+                'search' => $request->input('search', ''),
+                'per_page' => $perPage,
+            ],
         ]);
     }
 
@@ -202,39 +241,32 @@ class CampaignController extends Controller
         if ($validated['action'] === 'send_now') {
             $this->dispatchCampaign($campaign);
 
-            return redirect()->route('campaigns.show', $campaign->id)->with('success', 'Campaign emails queued in batches of 50!');
+            return redirect()->route('campaigns.show', $campaign->id)->with('success', 'Campaign dispatched! The first 50 emails are sent now, and remaining emails will automatically send at 50 emails per hour.');
         }
 
         return redirect()->route('campaigns.index')->with('success', 'Campaign updated successfully.');
     }
 
-    public function sendNow(Campaign $campaign): RedirectResponse
+    public function sendNow(Campaign $campaign, CampaignDeliveryService $deliveryService): RedirectResponse
     {
         if ($campaign->status === 'sent') {
             return back()->with('error', 'Campaign has already been sent.');
         }
 
-        $this->dispatchCampaign($campaign);
+        $deliveryService->dispatchCampaign($campaign);
 
-        return back()->with('success', 'Campaign emails queued in batches of 50!');
+        return back()->with('success', 'Campaign dispatched! The first 50 emails are sent now, and remaining emails will automatically send at 50 emails per hour.');
     }
 
-    public function processQueueBatch(Campaign $campaign): RedirectResponse
+    public function processQueueBatch(Campaign $campaign, CampaignDeliveryService $deliveryService): RedirectResponse
     {
-        $queuedLogs = CampaignLog::where('campaign_id', $campaign->id)
-            ->where('status', 'queued')
-            ->limit(50)
-            ->pluck('id')
-            ->toArray();
+        $sentCount = $deliveryService->processNextBatch($campaign, 50);
 
-        if (empty($queuedLogs)) {
+        if ($sentCount === 0) {
             return back()->with('info', 'No queued emails waiting for this campaign.');
         }
 
-        // Execute batch of 50 emails directly
-        SendCampaignBatchJob::dispatchSync($campaign->id, $queuedLogs);
-
-        return back()->with('success', 'Processed batch of 50 queued emails successfully!');
+        return back()->with('success', "Processed batch of {$sentCount} queued emails successfully!");
     }
 
     public function retryFailed(Campaign $campaign): RedirectResponse
@@ -265,11 +297,11 @@ class CampaignController extends Controller
             if ($index === 0) {
                 SendCampaignBatchJob::dispatchSync($campaign->id, $chunkLogIds);
             } else {
-                SendCampaignBatchJob::dispatch($campaign->id, $chunkLogIds);
+                SendCampaignBatchJob::dispatch($campaign->id, $chunkLogIds)->delay(now()->addHours($index));
             }
         }
 
-        return back()->with('success', 'Retrying delivery for '.count($logIds).' failed recipient(s)!');
+        return back()->with('success', 'Retrying delivery for '.count($logIds).' failed recipient(s) in batches of 50 per hour!');
     }
 
     public function cancelSchedule(Campaign $campaign, Request $request): RedirectResponse
@@ -306,80 +338,9 @@ class CampaignController extends Controller
         return back()->with('success', 'Campaign deleted successfully.');
     }
 
-    protected function dispatchCampaign(Campaign $campaign)
+    protected function dispatchCampaign(Campaign $campaign): void
     {
-        $query = Subscriber::where('status', 'active');
-
-        if ($campaign->target_type === 'group' && $campaign->subscriber_group_id) {
-            $query->whereHas('groups', function ($q) use ($campaign) {
-                $q->where('subscriber_groups.id', $campaign->subscriber_group_id);
-            });
-        }
-
-        $subscribers = $query->get();
-
-        if ($subscribers->isEmpty()) {
-            $campaign->update([
-                'status' => 'sent',
-                'sent_at' => now(),
-                'total_subscribers' => 0,
-                'sent_count' => 0,
-            ]);
-
-            return;
-        }
-
-        $campaign->update([
-            'status' => 'sending',
-            'total_subscribers' => $subscribers->count(),
-        ]);
-
-        $createdLogIds = [];
-
-        foreach ($subscribers as $subscriber) {
-            $log = CampaignLog::firstOrCreate(
-                [
-                    'campaign_id' => $campaign->id,
-                    'subscriber_id' => $subscriber->id,
-                ],
-                [
-                    'tracking_token' => Str::random(40),
-                    'status' => 'queued',
-                ]
-            );
-
-            if (! $log->tracking_token) {
-                $log->update(['tracking_token' => Str::random(40)]);
-            }
-
-            if ($log->status === 'queued') {
-                $createdLogIds[] = $log->id;
-            }
-        }
-
-        $batchSize = 50;
-        $chunks = array_chunk($createdLogIds, $batchSize);
-
-        // Process the first batch synchronously to start delivery immediately, and queue the rest!
-        foreach ($chunks as $index => $chunkLogIds) {
-            if ($index === 0) {
-                SendCampaignBatchJob::dispatchSync($campaign->id, $chunkLogIds);
-            } else {
-                SendCampaignBatchJob::dispatch($campaign->id, $chunkLogIds);
-            }
-        }
-
-        ActivityLog::create([
-            'user_id' => auth()->id(),
-            'action' => 'campaign.queued',
-            'description' => "Dispatched campaign '{$campaign->title}' for {$subscribers->count()} active subscribers in batches of {$batchSize}.",
-            'properties' => [
-                'campaign_id' => $campaign->id,
-                'recipients' => $subscribers->count(),
-                'batch_count' => count($chunks),
-                'batch_size' => $batchSize,
-            ],
-        ]);
+        app(CampaignDeliveryService::class)->dispatchCampaign($campaign);
     }
 
     /**
