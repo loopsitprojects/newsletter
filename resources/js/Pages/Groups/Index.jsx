@@ -66,8 +66,8 @@ export default function GroupsIndex({ groups }) {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-extrabold text-white tracking-tight">Custom Subscriber Groups</h1>
-                        <p className="text-xs text-slate-400">Organize and target specific audience segments with campaigns</p>
+                        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Custom Subscriber Groups</h1>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Organize and target specific audience segments with campaigns</p>
                     </div>
 
                     <button
@@ -83,42 +83,42 @@ export default function GroupsIndex({ groups }) {
                     {groups.map((group) => (
                         <div
                             key={group.id}
-                            className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden flex flex-col justify-between hover:border-slate-700 transition group"
+                            className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition group"
                         >
                             <div className="space-y-3">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center space-x-2.5">
                                         <div className="h-4 w-4 rounded-full shadow-md" style={{ backgroundColor: group.color || '#6366f1' }}></div>
-                                        <h3 className="font-bold text-lg text-white group-hover:text-indigo-300 transition">{group.name}</h3>
+                                        <h3 className="font-bold text-lg text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition">{group.name}</h3>
                                     </div>
                                     <div className="flex items-center space-x-1">
                                         <button
                                             onClick={() => openEditModal(group)}
-                                            className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition"
+                                            className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white transition"
                                         >
                                             <Edit className="h-4 w-4" />
                                         </button>
                                         <button
                                             onClick={() => handleDelete(group.id)}
-                                            className="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition"
+                                            className="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20 transition"
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </button>
                                     </div>
                                 </div>
 
-                                <p className="text-xs text-slate-400 min-h-[36px] line-clamp-2">
+                                <p className="text-xs text-slate-500 dark:text-slate-400 min-h-[36px] line-clamp-2">
                                     {group.description || 'No description provided.'}
                                 </p>
                             </div>
 
-                            <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-                                <div className="flex items-center space-x-1.5 text-xs text-slate-300 font-semibold">
+                            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                                <div className="flex items-center space-x-1.5 text-xs text-slate-600 dark:text-slate-300 font-semibold">
                                     <Users className="h-4 w-4 text-slate-400" />
                                     <span>{group.subscribers_count} Subscribers</span>
                                 </div>
 
-                                <span className="text-[10px] font-mono text-slate-500 bg-slate-800 px-2 py-0.5 rounded">
+                                <span className="text-[10px] font-mono text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                                     {group.slug}
                                 </span>
                             </div>
@@ -129,42 +129,42 @@ export default function GroupsIndex({ groups }) {
 
             {/* Create Group Modal */}
             {isCreateModalOpen && (
-                <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+                <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-lg font-bold text-white">Create Subscriber Group</h3>
-                            <button onClick={() => setIsCreateModalOpen(false)} className="text-slate-400 hover:text-white">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Create Subscriber Group</h3>
+                            <button onClick={() => setIsCreateModalOpen(false)} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
                                 <X className="h-5 w-5" />
                             </button>
                         </div>
 
                         <form onSubmit={handleCreateSubmit} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">Group Name *</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Group Name *</label>
                                 <input
                                     type="text"
                                     required
                                     placeholder="e.g. VIP Customers"
                                     value={createForm.data.name}
                                     onChange={(e) => createForm.setData('name', e.target.value)}
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-sm dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
-                                {createForm.errors.name && <p className="text-xs text-rose-400 mt-1">{createForm.errors.name}</p>}
+                                {createForm.errors.name && <p className="text-xs text-rose-500 dark:text-rose-400 mt-1">{createForm.errors.name}</p>}
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Description</label>
                                 <textarea
                                     rows="3"
                                     placeholder="Target audience segment description..."
                                     value={createForm.data.description}
                                     onChange={(e) => createForm.setData('description', e.target.value)}
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500"
                                 ></textarea>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-2">Tag Color</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Tag Color</label>
                                 <div className="flex items-center space-x-3">
                                     {colors.map((c) => (
                                         <button
@@ -172,7 +172,7 @@ export default function GroupsIndex({ groups }) {
                                             type="button"
                                             onClick={() => createForm.setData('color', c)}
                                             className={`h-7 w-7 rounded-full transition transform hover:scale-110 ${
-                                                createForm.data.color === c ? 'ring-2 ring-white scale-110' : ''
+                                                createForm.data.color === c ? 'ring-2 ring-slate-900 dark:ring-white scale-110' : ''
                                             }`}
                                             style={{ backgroundColor: c }}
                                         ></button>
@@ -184,7 +184,7 @@ export default function GroupsIndex({ groups }) {
                                 <button
                                     type="button"
                                     onClick={() => setIsCreateModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 text-xs font-semibold dark:hover:bg-slate-700"
                                 >
                                     Cancel
                                 </button>
@@ -203,39 +203,39 @@ export default function GroupsIndex({ groups }) {
 
             {/* Edit Group Modal */}
             {isEditModalOpen && selectedGroup && (
-                <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+                <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-lg font-bold text-white">Edit Group</h3>
-                            <button onClick={() => setIsEditModalOpen(false)} className="text-slate-400 hover:text-white">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Edit Group</h3>
+                            <button onClick={() => setIsEditModalOpen(false)} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
                                 <X className="h-5 w-5" />
                             </button>
                         </div>
 
                         <form onSubmit={handleEditSubmit} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">Group Name</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Group Name</label>
                                 <input
                                     type="text"
                                     required
                                     value={editForm.data.name}
                                     onChange={(e) => editForm.setData('name', e.target.value)}
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-sm dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Description</label>
                                 <textarea
                                     rows="3"
                                     value={editForm.data.description}
                                     onChange={(e) => editForm.setData('description', e.target.value)}
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500"
                                 ></textarea>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-2">Tag Color</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Tag Color</label>
                                 <div className="flex items-center space-x-3">
                                     {colors.map((c) => (
                                         <button
@@ -243,7 +243,7 @@ export default function GroupsIndex({ groups }) {
                                             type="button"
                                             onClick={() => editForm.setData('color', c)}
                                             className={`h-7 w-7 rounded-full transition transform hover:scale-110 ${
-                                                editForm.data.color === c ? 'ring-2 ring-white scale-110' : ''
+                                                editForm.data.color === c ? 'ring-2 ring-slate-900 dark:ring-white scale-110' : ''
                                             }`}
                                             style={{ backgroundColor: c }}
                                         ></button>
@@ -255,7 +255,7 @@ export default function GroupsIndex({ groups }) {
                                 <button
                                     type="button"
                                     onClick={() => setIsEditModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 text-xs font-semibold dark:hover:bg-slate-700"
                                 >
                                     Cancel
                                 </button>

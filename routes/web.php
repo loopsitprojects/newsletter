@@ -11,6 +11,7 @@ use App\Http\Controllers\PublicSubscriptionController;
 use App\Http\Controllers\SubscriberController;
 use App\Http\Controllers\SubscriberGroupController;
 use App\Http\Controllers\TrackingController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
@@ -104,6 +105,13 @@ Route::middleware(['auth'])->group(function () {
 
     // Media Upload Endpoint
     Route::post('/upload-image', [MediaUploadController::class, 'upload'])->name('media.upload');
+
+    // User Management
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::post('/users/{user}/toggle-verification', [UserController::class, 'toggleVerification'])->name('users.toggle-verification');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
     // Profile Settings
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

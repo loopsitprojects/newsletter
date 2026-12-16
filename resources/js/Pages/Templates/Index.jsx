@@ -34,8 +34,8 @@ export default function TemplatesIndex({ templates }) {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-extrabold text-white tracking-tight">Email Template Library</h1>
-                        <p className="text-xs text-slate-400">Manage base layouts and saved newsletter editions with custom content</p>
+                        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Email Template Library</h1>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Manage base layouts and saved newsletter editions with custom content</p>
                     </div>
 
                     <Link
@@ -47,7 +47,7 @@ export default function TemplatesIndex({ templates }) {
                 </div>
 
                 {/* Separate Tabs for Base Templates and Templates with Content */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
                     <div className="flex items-center space-x-2">
                         <button
                             type="button"
@@ -55,12 +55,12 @@ export default function TemplatesIndex({ templates }) {
                             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${
                                 activeTab === 'all'
                                     ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                                    : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-800'
+                                    : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:bg-slate-50 dark:border-transparent dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800'
                             }`}
                         >
                             <Layers className="h-3.5 w-3.5" />
                             <span>All Templates</span>
-                            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-900/60 font-semibold">{templates.length}</span>
+                            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-900/20 dark:bg-slate-900/60 font-semibold">{templates.length}</span>
                         </button>
 
                         <button
@@ -69,12 +69,12 @@ export default function TemplatesIndex({ templates }) {
                             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${
                                 activeTab === 'base'
                                     ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                                    : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-800'
+                                    : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:bg-slate-50 dark:border-transparent dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800'
                             }`}
                         >
-                            <LayoutTemplate className="h-3.5 w-3.5 text-indigo-300" />
+                            <LayoutTemplate className={`h-3.5 w-3.5 ${activeTab === 'base' ? 'text-indigo-200' : 'text-indigo-600 dark:text-indigo-300'}`} />
                             <span>Base Templates (Clean Layouts)</span>
-                            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-900/60 font-semibold">{baseTemplates.length}</span>
+                            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-900/20 dark:bg-slate-900/60 font-semibold">{baseTemplates.length}</span>
                         </button>
 
                         <button
@@ -83,16 +83,16 @@ export default function TemplatesIndex({ templates }) {
                             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 ${
                                 activeTab === 'content'
                                     ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/20'
-                                    : 'bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-800'
+                                    : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900 hover:bg-slate-50 dark:border-transparent dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800'
                             }`}
                         >
-                            <BookmarkPlus className="h-3.5 w-3.5 text-emerald-400" />
+                            <BookmarkPlus className={`h-3.5 w-3.5 ${activeTab === 'content' ? 'text-emerald-100' : 'text-emerald-600 dark:text-emerald-400'}`} />
                             <span>Templates with Content (Editions)</span>
-                            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-900/60 font-semibold">{contentTemplates.length}</span>
+                            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-900/20 dark:bg-slate-900/60 font-semibold">{contentTemplates.length}</span>
                         </button>
                     </div>
 
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                         {activeTab === 'base' && 'Showing clean structural templates ready for any campaign content.'}
                         {activeTab === 'content' && 'Showing saved editions and populated templates ready for reuse.'}
                         {activeTab === 'all' && 'All available layout templates and custom content editions.'}
@@ -101,20 +101,20 @@ export default function TemplatesIndex({ templates }) {
 
                 {/* Empty State */}
                 {filteredTemplates.length === 0 ? (
-                    <div className="p-12 text-center bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+                    <div className="p-12 text-center bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-3">
                         {activeTab === 'content' ? (
                             <>
                                 <BookmarkPlus className="h-10 w-10 text-emerald-500/50 mx-auto" />
-                                <h3 className="text-base font-bold text-white">No Templates with Content Yet</h3>
-                                <p className="text-xs text-slate-400 max-w-md mx-auto">
+                                <h3 className="text-base font-bold text-slate-900 dark:text-white">No Templates with Content Yet</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
                                     When you customize any base template with your headlines, articles, and buttons in a campaign, click <strong>"Save as Template"</strong> to save it here for future campaigns.
                                 </p>
                             </>
                         ) : (
                             <>
-                                <LayoutTemplate className="h-10 w-10 text-slate-600 mx-auto" />
-                                <h3 className="text-base font-bold text-white">No Templates Found</h3>
-                                <p className="text-xs text-slate-400">Get started by creating your first email template.</p>
+                                <LayoutTemplate className="h-10 w-10 text-slate-400 dark:text-slate-600 mx-auto" />
+                                <h3 className="text-base font-bold text-slate-900 dark:text-white">No Templates Found</h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">Get started by creating your first email template.</p>
                             </>
                         )}
                     </div>
@@ -123,49 +123,49 @@ export default function TemplatesIndex({ templates }) {
                         {filteredTemplates.map((tpl) => (
                             <div
                                 key={tpl.id}
-                                className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between hover:border-slate-700 transition group"
+                                className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition group"
                             >
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center space-x-1.5">
-                                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/20">
                                                 {tpl.category}
                                             </span>
 
                                             {tpl.template_type === 'content' ? (
-                                                <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                                                <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30 flex items-center gap-1">
                                                     <BookmarkPlus className="h-3 w-3" /> Content Edition
                                                 </span>
                                             ) : (
-                                                <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                                                <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700">
                                                     Base Layout
                                                 </span>
                                             )}
                                         </div>
 
                                         {tpl.is_default && (
-                                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">
                                                 Default
                                             </span>
                                         )}
                                     </div>
 
-                                    <h3 className="font-bold text-lg text-white group-hover:text-indigo-300 transition">{tpl.name}</h3>
-                                    <p className="text-xs text-slate-400 font-mono truncate">{tpl.subject_template || 'No default subject'}</p>
+                                    <h3 className="font-bold text-lg text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition">{tpl.name}</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">{tpl.subject_template || 'No default subject'}</p>
                                 </div>
 
-                            <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
                                 <div className="flex items-center space-x-3">
                                     <button
                                         onClick={() => setPreviewTemplate(tpl)}
-                                        className="inline-flex items-center text-xs font-semibold text-slate-400 hover:text-white"
+                                        className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                                     >
                                         <Eye className="h-3.5 w-3.5 mr-1" /> Preview
                                     </button>
                                     
                                     <Link
                                         href={route('campaigns.create', { template_id: tpl.id })}
-                                        className="inline-flex items-center text-xs font-bold text-indigo-400 hover:text-indigo-300"
+                                        className="inline-flex items-center text-xs font-bold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
                                     >
                                         Use in Campaign →
                                     </Link>
@@ -175,20 +175,20 @@ export default function TemplatesIndex({ templates }) {
                                     <button
                                         onClick={() => handleDuplicate(tpl.id)}
                                         title="Duplicate template"
-                                        className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                                        className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white"
                                     >
                                         <Copy className="h-4 w-4" />
                                     </button>
                                     <Link
                                         href={route('templates.edit', tpl.id)}
-                                        className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                                        className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white"
                                         title="Edit template"
                                     >
                                         <Edit className="h-4 w-4" />
                                     </Link>
                                     <button
                                         onClick={() => handleDelete(tpl.id)}
-                                        className="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20"
+                                        className="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20"
                                     >
                                         <Trash2 className="h-4 w-4" />
                                     </button>
@@ -202,15 +202,15 @@ export default function TemplatesIndex({ templates }) {
 
             {/* Template Live Preview Modal */}
             {previewTemplate && (
-                <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full h-[80vh] flex flex-col overflow-hidden shadow-2xl">
-                        <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-                            <h3 className="font-bold text-white text-sm">Template Preview: {previewTemplate.name}</h3>
-                            <button onClick={() => setPreviewTemplate(null)} className="text-slate-400 hover:text-white">
+                <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full h-[80vh] flex flex-col overflow-hidden shadow-2xl">
+                        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <h3 className="font-bold text-slate-900 dark:text-white text-sm">Template Preview: {previewTemplate.name}</h3>
+                            <button onClick={() => setPreviewTemplate(null)} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
                                 <X className="h-5 w-5" />
                             </button>
                         </div>
-                        <div className="flex-1 bg-slate-950 p-6 overflow-y-auto flex justify-center">
+                        <div className="flex-1 bg-slate-100 dark:bg-slate-950 p-6 overflow-y-auto flex justify-center">
                             <div
                                 className="bg-white text-slate-900 rounded-xl p-6 w-full max-w-xl shadow-xl"
                                 dangerouslySetInnerHTML={{

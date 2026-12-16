@@ -19,6 +19,20 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600|poppins:300,400,500,600,700,800&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
+        <script>
+            (function () {
+                try {
+                    var theme = localStorage.getItem('newsletter-theme') || 'dark';
+                    if (theme === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                } catch (e) {
+                    document.documentElement.classList.add('dark');
+                }
+            })();
+        </script>
         @routes
         @viteReactRefresh
         @vite(['resources/js/app.jsx', "resources/js/Pages/{$page['component']}.jsx"])

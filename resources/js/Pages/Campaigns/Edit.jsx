@@ -79,28 +79,28 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
     };
 
     return (
-        <NewsletterLayout header="Edit Campaign Draft" fullWidth={true}>
+        <NewsletterLayout header="Edit Newsletter Draft" fullWidth={true}>
             <Head title={`Edit ${campaign.title} - Email Marketing Hub`} />
 
             <div className="space-y-6">
                 {/* Top Action Bar */}
                 <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                        <Link href={route('campaigns.index')} className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+                        <Link href={route('campaigns.index')} className="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-900 dark:border-transparent dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white">
                             <ArrowLeft className="h-5 w-5" />
                         </Link>
                         <div>
-                            <h1 className="text-2xl font-extrabold text-white tracking-tight">Edit Campaign</h1>
-                            <p className="text-xs text-slate-400">Update draft content and targeting settings</p>
+                            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Edit Newsletter</h1>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">Update draft content and targeting settings</p>
                         </div>
                     </div>
 
                     <button
                         type="button"
                         onClick={() => setIsPreviewModalOpen(true)}
-                        className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 flex items-center transition"
+                        className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 text-xs font-semibold dark:border-slate-700 flex items-center transition"
                     >
-                        <Eye className="h-4 w-4 mr-2 text-indigo-400" /> Preview Email
+                        <Eye className="h-4 w-4 mr-2 text-indigo-600 dark:text-indigo-400" /> Preview Email
                     </button>
                 </div>
 
@@ -109,32 +109,32 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                         e.preventDefault();
                         handleSubmit(data.action);
                     }}
-                    className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+                    className="space-y-6"
                 >
-                    <div className="lg:col-span-2 space-y-6">
+                    <div className="space-y-6">
                         {/* Prominent Email Template Selector */}
-                        <div className="bg-gradient-to-r from-indigo-900/40 via-slate-900 to-slate-900 border border-indigo-500/30 rounded-2xl p-6 space-y-4 shadow-xl">
+                        <div className="bg-gradient-to-r from-indigo-50 via-white to-white dark:from-indigo-900/40 dark:via-slate-900 dark:to-slate-900 border border-indigo-200 dark:border-indigo-500/30 rounded-2xl p-6 space-y-4 shadow-xl">
                             <div className="flex items-center justify-between">
-                                <h3 className="text-base font-extrabold text-white flex items-center">
-                                    <LayoutTemplate className="h-5 w-5 mr-2 text-indigo-400" /> Switch Email Template
+                                <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center">
+                                    <LayoutTemplate className="h-5 w-5 mr-2 text-indigo-600 dark:text-indigo-400" /> Switch Email Template
                                 </h3>
-                                <span className="text-[10px] bg-indigo-500/20 text-indigo-300 font-bold px-2.5 py-1 rounded-full border border-indigo-500/30 uppercase tracking-wider">
+                                <span className="text-[10px] bg-indigo-100 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 font-bold px-2.5 py-1 rounded-full dark:border-indigo-500/30 uppercase tracking-wider">
                                     One-Click Load
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-300">
+                            <p className="text-xs text-slate-600 dark:text-slate-300">
                                 Select a template below to load pre-designed layout blocks into the visual editor:
                             </p>
 
                             {/* Separate Tabs for Base vs Content Templates */}
-                            <div className="flex items-center space-x-2 pt-1 border-b border-indigo-500/20 pb-2.5">
+                            <div className="flex items-center space-x-2 pt-1 border-b border-indigo-200 dark:border-indigo-500/20 pb-2.5">
                                 <button
                                     type="button"
                                     onClick={() => setTemplateTab('all')}
                                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
                                         templateTab === 'all'
                                             ? 'bg-indigo-600 text-white shadow-sm'
-                                            : 'bg-slate-800/80 text-slate-400 hover:text-white'
+                                            : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900 dark:border-transparent dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white'
                                     }`}
                                 >
                                     <Layers className="h-3.5 w-3.5" />
@@ -146,10 +146,10 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
                                         templateTab === 'base'
                                             ? 'bg-indigo-600 text-white shadow-sm'
-                                            : 'bg-slate-800/80 text-slate-400 hover:text-white'
+                                            : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900 dark:border-transparent dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white'
                                     }`}
                                 >
-                                    <LayoutTemplate className="h-3.5 w-3.5 text-indigo-300" />
+                                    <LayoutTemplate className={`h-3.5 w-3.5 ${templateTab === 'base' ? 'text-indigo-200' : 'text-indigo-600 dark:text-indigo-300'}`} />
                                     <span>Base Templates ({baseTemplates.length})</span>
                                 </button>
                                 <button
@@ -158,18 +158,18 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
                                         templateTab === 'content'
                                             ? 'bg-emerald-600 text-white shadow-sm'
-                                            : 'bg-slate-800/80 text-slate-400 hover:text-white'
+                                            : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900 dark:border-transparent dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white'
                                     }`}
                                 >
-                                    <BookmarkPlus className="h-3.5 w-3.5 text-emerald-400" />
+                                    <BookmarkPlus className={`h-3.5 w-3.5 ${templateTab === 'content' ? 'text-emerald-100' : 'text-emerald-600 dark:text-emerald-400'}`} />
                                     <span>Templates with Content ({contentTemplates.length})</span>
                                 </button>
                             </div>
 
                             {displayedTemplates.length === 0 ? (
-                                <div className="p-6 rounded-xl bg-slate-800/40 border border-slate-700/60 text-center space-y-1.5">
-                                    <p className="text-xs text-slate-300 font-semibold">No templates found in this tab.</p>
-                                    <p className="text-[11px] text-slate-400">
+                                <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 dark:bg-slate-800/40 dark:border-slate-700/60 text-center space-y-1.5">
+                                    <p className="text-xs text-slate-700 dark:text-slate-300 font-semibold">No templates found in this tab.</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                         Customize any base template and click <strong>"Save as Template"</strong> in the builder below to store your customized content here.
                                     </p>
                                 </div>
@@ -183,34 +183,34 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                                                 onClick={() => handleTemplateSelect(t.id)}
                                                 className={`p-4 rounded-xl border cursor-pointer transition flex items-start justify-between space-x-2 ${
                                                     isSelected
-                                                        ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-lg shadow-indigo-500/20 ring-1 ring-indigo-500'
-                                                        : 'bg-slate-800/60 border-slate-700/80 hover:bg-slate-800 text-slate-300 hover:border-slate-600'
+                                                        ? 'bg-indigo-50 border-indigo-500 text-slate-900 dark:bg-indigo-600/20 dark:border-indigo-500 dark:text-white shadow-lg shadow-indigo-500/20 ring-1 ring-indigo-500'
+                                                        : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700 dark:bg-slate-800/60 dark:border-slate-700/80 dark:hover:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-600'
                                                 }`}
                                             >
                                                 <div className="space-y-1.5 overflow-hidden">
                                                     <div className="flex items-center space-x-2">
-                                                        <span className="text-xs font-extrabold text-white truncate">{t.name}</span>
+                                                        <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{t.name}</span>
                                                         {t.is_default && (
-                                                            <span className="text-[9px] bg-emerald-500/20 text-emerald-400 font-semibold px-1.5 py-0.5 rounded border border-emerald-500/30 shrink-0">
+                                                            <span className="text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-400 font-semibold px-1.5 py-0.5 rounded dark:border-emerald-500/30 shrink-0">
                                                                 Default
                                                             </span>
                                                         )}
                                                     </div>
                                                     <div className="flex items-center space-x-1.5">
                                                         {t.template_type === 'content' ? (
-                                                            <span className="text-[9px] bg-emerald-500/10 text-emerald-400 font-bold px-1.5 py-0.5 rounded border border-emerald-500/20">
+                                                            <span className="text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 font-bold px-1.5 py-0.5 rounded dark:border-emerald-500/20">
                                                                 Content Edition
                                                             </span>
                                                         ) : (
-                                                            <span className="text-[9px] bg-slate-700 text-slate-400 font-semibold px-1.5 py-0.5 rounded">
+                                                            <span className="text-[9px] bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-400 font-semibold px-1.5 py-0.5 rounded">
                                                                 Base Layout
                                                             </span>
                                                         )}
-                                                        <span className="text-[10px] text-slate-400 capitalize">
+                                                        <span className="text-[10px] text-slate-500 dark:text-slate-400 capitalize">
                                                             {t.category || 'Newsletter'}
                                                         </span>
                                                     </div>
-                                                    <div className="text-[11px] text-indigo-300 font-mono truncate">
+                                                    <div className="text-[11px] text-indigo-600 dark:text-indigo-300 font-mono truncate">
                                                         Subject: {t.subject_template || 'No default subject'}
                                                     </div>
                                                 </div>
@@ -221,7 +221,7 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                                                 ) : (
                                                     <button
                                                         type="button"
-                                                        className="px-2.5 py-1 text-[10px] font-semibold rounded-lg bg-slate-700 text-slate-300 hover:bg-indigo-600 hover:text-white transition shrink-0"
+                                                        className="px-2.5 py-1 text-[10px] font-semibold rounded-lg bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300 hover:bg-indigo-600 hover:text-white transition shrink-0"
                                                     >
                                                         Select
                                                     </button>
@@ -233,56 +233,56 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                             )}
                         </div>
 
-                        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
-                            <h3 className="text-base font-bold text-white border-b border-slate-800 pb-3">Campaign Details</h3>
+                        <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3">Newsletter Details</h3>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">Internal Campaign Title *</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Internal Newsletter Title *</label>
                                 <input
                                     type="text"
                                     required
                                     value={data.title}
                                     onChange={(e) => setData('title', e.target.value)}
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">Email Subject Line *</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Subject Line *</label>
                                 <input
                                     type="text"
                                     required
                                     value={data.subject}
                                     onChange={(e) => setData('subject', e.target.value)}
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">Sender Name</label>
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sender Name</label>
                                     <input
                                         type="text"
                                         value={data.sender_name}
                                         onChange={(e) => setData('sender_name', e.target.value)}
-                                        className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                                        className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">Sender Email Address</label>
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Sender Email Address</label>
                                     <input
                                         type="email"
                                         value={data.sender_email}
                                         onChange={(e) => setData('sender_email', e.target.value)}
-                                        className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                                        className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500"
                                     />
                                 </div>
                             </div>
                         </div>
 
-                        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
-                            <h3 className="text-base font-bold text-white flex items-center">
-                                <Sparkles className="h-4 w-4 mr-2 text-indigo-400" /> Visual Email Content & Layout Builder
+                        <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center">
+                                <Sparkles className="h-4 w-4 mr-2 text-indigo-600 dark:text-indigo-400" /> Visual Email Content & Layout Builder
                             </h3>
 
                             <VisualNewsletterEditor
@@ -295,14 +295,14 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                         </div>
                     </div>
 
-                    <div className="space-y-6">
-                        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
-                            <h3 className="text-base font-bold text-white flex items-center">
-                                <UserCheck className="h-4 w-4 mr-2 text-indigo-400" /> Target Audience
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center">
+                                <UserCheck className="h-4 w-4 mr-2 text-indigo-600 dark:text-indigo-400" /> Target Audience
                             </h3>
 
                             <div className="space-y-3">
-                                <label className="flex items-center space-x-3 p-3 rounded-xl bg-slate-800/40 border border-slate-800 cursor-pointer">
+                                <label className="flex items-center space-x-3 p-3 rounded-xl bg-slate-50 border border-slate-200 dark:bg-slate-800/40 dark:border-slate-800 cursor-pointer">
                                     <input
                                         type="radio"
                                         name="target_type"
@@ -312,11 +312,11 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                                         className="text-indigo-600 focus:ring-0"
                                     />
                                     <div>
-                                        <div className="text-xs font-bold text-white">All Active Subscribers</div>
+                                        <div className="text-xs font-bold text-slate-900 dark:text-white">All Active Subscribers</div>
                                     </div>
                                 </label>
 
-                                <label className="flex items-center space-x-3 p-3 rounded-xl bg-slate-800/40 border border-slate-800 cursor-pointer">
+                                <label className="flex items-center space-x-3 p-3 rounded-xl bg-slate-50 border border-slate-200 dark:bg-slate-800/40 dark:border-slate-800 cursor-pointer">
                                     <input
                                         type="radio"
                                         name="target_type"
@@ -326,7 +326,7 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                                         className="text-indigo-600 focus:ring-0"
                                     />
                                     <div>
-                                        <div className="text-xs font-bold text-white">Target Specific Group</div>
+                                        <div className="text-xs font-bold text-slate-900 dark:text-white">Target Specific Group</div>
                                     </div>
                                 </label>
 
@@ -335,7 +335,7 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                                         <select
                                             value={data.subscriber_group_id}
                                             onChange={(e) => setData('subscriber_group_id', e.target.value)}
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                                            className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500"
                                         >
                                             <option value="">Select a Group...</option>
                                             {groups.map((g) => (
@@ -349,16 +349,16 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                             </div>
                         </div>
 
-                        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
-                            <h3 className="text-base font-bold text-white">Publishing Actions</h3>
+                        <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white">Publishing Actions</h3>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">Schedule Date & Time</label>
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Schedule Date & Time</label>
                                 <input
                                     type="datetime-local"
                                     value={data.scheduled_at}
                                     onChange={(e) => setData('scheduled_at', e.target.value)}
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
                             </div>
 
@@ -369,14 +369,14 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
                                     disabled={processing}
                                     className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-xs shadow-lg shadow-emerald-500/20 flex items-center justify-center"
                                 >
-                                    <Send className="h-4 w-4 mr-2" /> Send Campaign Immediately
+                                    <Send className="h-4 w-4 mr-2" /> Send Newsletter Immediately
                                 </button>
 
                                 <button
                                     type="button"
                                     onClick={() => handleSubmit('draft')}
                                     disabled={processing}
-                                    className="w-full py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-700"
+                                    className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 text-xs font-semibold dark:border-slate-700"
                                 >
                                     Update Draft
                                 </button>
@@ -388,15 +388,15 @@ export default function CampaignsEdit({ campaign, templates: initialTemplates = 
 
             {/* Email Live Preview Modal */}
             {isPreviewModalOpen && (
-                <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-                        <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-                            <h3 className="font-bold text-white text-sm">Email HTML Preview</h3>
-                            <button onClick={() => setIsPreviewModalOpen(false)} className="text-slate-400 hover:text-white">
+                <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+                        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <h3 className="font-bold text-slate-900 dark:text-white text-sm">Email HTML Preview</h3>
+                            <button onClick={() => setIsPreviewModalOpen(false)} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
                                 <X className="h-5 w-5" />
                             </button>
                         </div>
-                        <div className="flex-1 bg-slate-950 p-6 overflow-y-auto flex justify-center">
+                        <div className="flex-1 bg-slate-100 dark:bg-slate-950 p-6 overflow-y-auto flex justify-center">
                             <div
                                 className="bg-white text-slate-900 rounded-xl p-6 w-full max-w-2xl shadow-xl"
                                 dangerouslySetInnerHTML={{

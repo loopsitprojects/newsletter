@@ -96,23 +96,23 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center space-x-3">
-                        <Link href={route('campaigns.index')} className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+                        <Link href={route('campaigns.index')} className="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-900 dark:border-transparent dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white">
                             <ArrowLeft className="h-5 w-5" />
                         </Link>
                         <div>
                             <div className="flex items-center space-x-2">
-                                <h1 className="text-2xl font-extrabold text-white tracking-tight">{campaign.title}</h1>
+                                <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">{campaign.title}</h1>
                                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase border ${
                                     campaign.status === 'sent'
-                                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20'
                                         : campaign.status === 'sending'
-                                        ? 'bg-sky-500/10 text-sky-400 border-sky-500/20'
-                                        : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                                        ? 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/10 dark:text-sky-400 dark:border-sky-500/20'
+                                        : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20'
                                 }`}>
                                     {campaign.status}
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400 mt-0.5">Subject: {campaign.subject}</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Subject: {campaign.subject}</p>
                         </div>
                     </div>
 
@@ -125,7 +125,7 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                                     router.post(route('campaigns.duplicate', campaign.id));
                                 }
                             }}
-                            className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition"
+                            className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 font-semibold text-xs dark:border-slate-700 transition"
                             title="Duplicate this campaign into a new draft"
                         >
                             <Copy className="h-4 w-4" />
@@ -142,7 +142,7 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                                     });
                                 }
                             }}
-                            className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 font-semibold text-xs border border-emerald-500/40 transition"
+                            className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 dark:bg-emerald-600/20 dark:hover:bg-emerald-600/30 dark:text-emerald-300 font-semibold text-xs dark:border-emerald-500/40 transition"
                             title="Save this campaign's design & content as a reusable template"
                         >
                             <BookmarkPlus className="h-4 w-4" />
@@ -172,16 +172,16 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
 
                 {/* Failed Deliveries Banner */}
                 {failedCount > 0 && (
-                    <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div className="flex items-center space-x-3">
-                            <div className="p-2 rounded-xl bg-rose-500/20 text-rose-400">
+                            <div className="p-2 rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400">
                                 <AlertCircle className="h-5 w-5" />
                             </div>
                             <div>
-                                <h4 className="text-sm font-bold text-rose-200">
+                                <h4 className="text-sm font-bold text-rose-800 dark:text-rose-200">
                                     {failedCount} {failedCount === 1 ? 'recipient failed' : 'recipients failed'} delivery
                                 </h4>
-                                <p className="text-xs text-rose-300/80">
+                                <p className="text-xs text-rose-700/90 dark:text-rose-300/80">
                                     Check failure error details below in the delivery logs. You can retry sending to failed recipients at any time.
                                 </p>
                             </div>
@@ -199,25 +199,25 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
 
                 {/* Automated Hourly Queue Banner */}
                 {queuedCount > 0 && (
-                    <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 dark:bg-indigo-500/10 dark:border-indigo-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div className="flex items-center space-x-3">
-                            <div className="p-2.5 rounded-xl bg-indigo-500/20 text-indigo-400">
+                            <div className="p-2.5 rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400">
                                 <Clock className="h-5 w-5" />
                             </div>
                             <div>
                                 <div className="flex items-center space-x-2">
-                                    <h4 className="text-sm font-bold text-indigo-200">
+                                    <h4 className="text-sm font-bold text-indigo-900 dark:text-indigo-200">
                                         {queuedCount} {queuedCount === 1 ? 'email' : 'emails'} queued &middot; Sending 50 emails per hour automatically
                                     </h4>
-                                    <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-indigo-600/30 text-indigo-300 border border-indigo-500/30">
+                                    <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-indigo-100 text-indigo-700 border border-indigo-200 dark:bg-indigo-600/30 dark:text-indigo-300 dark:border-indigo-500/30">
                                         Auto-Throttled
                                     </span>
                                 </div>
-                                <p className="text-xs text-indigo-300/80 mt-0.5">
+                                <p className="text-xs text-indigo-700 dark:text-indigo-300/80 mt-0.5">
                                     {campaign.next_batch_at && new Date(campaign.next_batch_at) > new Date() ? (
                                         <>
                                             Next automated batch of 50 scheduled for{' '}
-                                            <strong className="text-white font-semibold">{new Date(campaign.next_batch_at).toLocaleTimeString()}</strong>.
+                                            <strong className="text-indigo-950 dark:text-white font-semibold">{new Date(campaign.next_batch_at).toLocaleTimeString()}</strong>.
                                             Remaining {queuedCount} emails will continue sending automatically each hour.
                                         </>
                                     ) : (
@@ -244,73 +244,73 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
 
                 {/* KPI Metrics */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-xl">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold text-slate-400">Sent</span>
-                            <Send className="h-4 w-4 text-indigo-400" />
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Sent</span>
+                            <Send className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                         </div>
-                        <div className="mt-3 text-2xl font-black text-white">{campaign.sent_count.toLocaleString()}</div>
+                        <div className="mt-3 text-2xl font-black text-slate-900 dark:text-white">{campaign.sent_count.toLocaleString()}</div>
                         <span className="text-[10px] text-slate-500">Recipients reached</span>
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-xl">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold text-slate-400">In Queue</span>
-                            <Clock className="h-4 w-4 text-sky-400" />
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">In Queue</span>
+                            <Clock className="h-4 w-4 text-sky-600 dark:text-sky-400" />
                         </div>
-                        <div className="mt-3 text-2xl font-black text-sky-400">{queuedCount.toLocaleString()}</div>
+                        <div className="mt-3 text-2xl font-black text-sky-600 dark:text-sky-400">{queuedCount.toLocaleString()}</div>
                         <span className="text-[10px] text-slate-500">Waiting for delivery</span>
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-xl">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold text-slate-400">Open Rate</span>
-                            <Eye className="h-4 w-4 text-emerald-400" />
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Open Rate</span>
+                            <Eye className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                         </div>
-                        <div className="mt-3 text-2xl font-black text-emerald-400">{openRate}%</div>
+                        <div className="mt-3 text-2xl font-black text-emerald-600 dark:text-emerald-400">{openRate}%</div>
                         <span className="text-[10px] text-slate-500">{campaign.open_count} total opens</span>
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-xl">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold text-slate-400">Click Rate</span>
-                            <MousePointer className="h-4 w-4 text-amber-400" />
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Click Rate</span>
+                            <MousePointer className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                         </div>
-                        <div className="mt-3 text-2xl font-black text-amber-400">{clickRate}%</div>
+                        <div className="mt-3 text-2xl font-black text-amber-600 dark:text-amber-400">{clickRate}%</div>
                         <span className="text-[10px] text-slate-500">{campaign.click_count} link clicks</span>
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl">
+                    <div className="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-xl">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold text-slate-400">Unsubscribes</span>
-                            <UserX className="h-4 w-4 text-rose-400" />
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Unsubscribes</span>
+                            <UserX className="h-4 w-4 text-rose-600 dark:text-rose-400" />
                         </div>
-                        <div className="mt-3 text-2xl font-black text-rose-400">{campaign.unsubscribe_count}</div>
+                        <div className="mt-3 text-2xl font-black text-rose-600 dark:text-rose-400">{campaign.unsubscribe_count}</div>
                         <span className="text-[10px] text-slate-500">Opted out after campaign</span>
                     </div>
                 </div>
 
                 {/* Recipient Tracking Table & Controls */}
-                <div className="bg-slate-900/80 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
-                    <div className="p-6 border-b border-slate-800/80 space-y-4">
+                <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+                    <div className="p-6 border-b border-slate-200 dark:border-slate-800/80 space-y-4">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <div className="flex items-center space-x-2.5">
-                                    <h3 className="text-base font-bold text-white">Subscriber Delivery & Activity Logs</h3>
-                                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">Subscriber Delivery & Activity Logs</h3>
+                                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-400 dark:border-indigo-500/20">
                                         {logs.total || 0} total recipients
                                     </span>
                                 </div>
-                                <p className="text-xs text-slate-400 mt-0.5">Real-time delivery status, opens, and link clicks per subscriber</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Real-time delivery status, opens, and link clicks per subscriber</p>
                             </div>
 
                             {/* Per page selector */}
-                            <div className="flex items-center space-x-2 text-xs text-slate-400">
+                            <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
                                 <span>Show</span>
                                 <select
                                     value={perPage}
                                     onChange={(e) => handlePerPageChange(Number(e.target.value))}
-                                    className="bg-slate-800/80 border border-slate-700/60 rounded-xl px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
+                                    className="bg-slate-50 border border-slate-300 text-slate-700 dark:bg-slate-800/80 dark:border-slate-700/60 rounded-xl px-2.5 py-1.5 text-xs dark:text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
                                 >
                                     <option value={15}>15 per page</option>
                                     <option value={25}>25 per page</option>
@@ -323,13 +323,13 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                         {/* Search and Status Filters Bar */}
                         <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3 pt-1">
                             <div className="flex-1 relative">
-                                <Search className="h-4 w-4 absolute left-3.5 top-2.5 text-slate-500" />
+                                <Search className="h-4 w-4 absolute left-3.5 top-2.5 text-slate-400 dark:text-slate-500" />
                                 <input
                                     type="text"
                                     placeholder="Search recipient email or name..."
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    className="w-full pl-10 pr-9 py-2 bg-slate-800/60 border border-slate-700/60 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                                    className="w-full pl-10 pr-9 py-2 bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800/60 dark:border-slate-700/60 rounded-xl text-xs dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                                 />
                                 {search && (
                                     <button
@@ -338,7 +338,7 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                                             setSearch('');
                                             applyFilters({ search: '' });
                                         }}
-                                        className="absolute right-2.5 top-2.5 text-slate-400 hover:text-white"
+                                        className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-900 dark:hover:text-white"
                                     >
                                         <X className="h-4 w-4" />
                                     </button>
@@ -349,7 +349,7 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                                 <select
                                     value={status}
                                     onChange={(e) => handleStatusChange(e.target.value)}
-                                    className="bg-slate-800/60 border border-slate-700/60 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
+                                    className="bg-slate-50 border border-slate-300 text-slate-700 dark:bg-slate-800/60 dark:border-slate-700/60 rounded-xl px-3 py-2 text-xs dark:text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
                                 >
                                     <option value="all">All Statuses</option>
                                     <option value="sent">Sent</option>
@@ -361,7 +361,7 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
 
                                 <button
                                     type="submit"
-                                    className="px-3.5 py-2 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-xs font-semibold border border-indigo-500/30 transition"
+                                    className="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 dark:bg-indigo-600/30 dark:hover:bg-indigo-600/50 dark:text-indigo-300 text-xs font-semibold dark:border-indigo-500/30 transition"
                                 >
                                     Filter
                                 </button>
@@ -370,7 +370,7 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                                     <button
                                         type="button"
                                         onClick={handleResetFilters}
-                                        className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs transition"
+                                        className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-400 dark:hover:text-white text-xs transition"
                                     >
                                         Reset
                                     </button>
@@ -380,8 +380,8 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                     </div>
 
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm text-slate-300">
-                            <thead className="bg-slate-800/50 text-slate-400 uppercase text-[11px] font-bold tracking-wider border-b border-slate-800">
+                        <table className="w-full text-left text-sm text-slate-700 dark:text-slate-300">
+                            <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 uppercase text-[11px] font-bold tracking-wider border-b border-slate-200 dark:border-slate-800">
                                 <tr>
                                     <th className="py-3 px-4">Recipient</th>
                                     <th className="py-3 px-4">Status</th>
@@ -391,17 +391,17 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                                     <th className="py-3 px-4">IP Address</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-800/60">
+                            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                                 {logs.data.length === 0 ? (
                                     <tr>
                                         <td colSpan="6" className="py-12 text-center text-slate-500">
                                             {isFiltered ? (
                                                 <div className="space-y-2">
-                                                    <p className="text-slate-400 font-medium">No recipients found matching your filter criteria.</p>
+                                                    <p className="text-slate-500 dark:text-slate-400 font-medium">No recipients found matching your filter criteria.</p>
                                                     <button
                                                         type="button"
                                                         onClick={handleResetFilters}
-                                                        className="text-xs text-indigo-400 hover:text-indigo-300 underline font-semibold"
+                                                        className="text-xs text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 underline font-semibold"
                                                     >
                                                         Clear filters and show all recipients
                                                     </button>
@@ -413,11 +413,11 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                                     </tr>
                                 ) : (
                                     logs.data.map((log) => (
-                                        <tr key={log.id} className="hover:bg-slate-800/30 transition">
-                                            <td className="py-3 px-4 font-medium text-white">
+                                        <tr key={log.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition">
+                                            <td className="py-3 px-4 font-medium text-slate-900 dark:text-white">
                                                 <div>{log.subscriber?.email || 'Unknown recipient'}</div>
                                                 {(log.subscriber?.first_name || log.subscriber?.last_name) && (
-                                                    <div className="text-[11px] text-slate-400 font-normal">
+                                                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-normal">
                                                         {[log.subscriber?.first_name, log.subscriber?.last_name].filter(Boolean).join(' ')}
                                                     </div>
                                                 )}
@@ -425,32 +425,32 @@ export default function CampaignsShow({ campaign, logs, filters = {} }) {
                                             <td className="py-3 px-4">
                                                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                                     log.status === 'sent'
-                                                        ? 'bg-emerald-500/10 text-emerald-400'
+                                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
                                                         : log.status === 'queued'
-                                                        ? 'bg-sky-500/10 text-sky-400'
-                                                        : 'bg-rose-500/10 text-rose-400'
+                                                        ? 'bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-400'
+                                                        : 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400'
                                                 }`}>
                                                     {log.status}
                                                 </span>
                                                 {log.status === 'failed' && log.user_agent && (
-                                                    <p className="text-[10px] text-rose-400/90 mt-1 max-w-xs break-words font-mono bg-rose-950/40 p-1.5 rounded border border-rose-900/30" title={log.user_agent}>
+                                                    <p className="text-[10px] text-rose-700 dark:text-rose-400/90 mt-1 max-w-xs break-words font-mono bg-rose-50 dark:bg-rose-950/40 p-1.5 rounded border border-rose-200 dark:border-rose-900/30" title={log.user_agent}>
                                                         {log.user_agent}
                                                     </p>
                                                 )}
                                             </td>
-                                            <td className="py-3 px-4 text-xs text-slate-400">{log.sent_at ? new Date(log.sent_at).toLocaleString() : '-'}</td>
+                                            <td className="py-3 px-4 text-xs text-slate-500 dark:text-slate-400">{log.sent_at ? new Date(log.sent_at).toLocaleString() : '-'}</td>
                                             <td className="py-3 px-4 text-xs">
                                                 {log.opened_at ? (
-                                                    <span className="text-emerald-400 font-semibold">{new Date(log.opened_at).toLocaleTimeString()}</span>
+                                                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{new Date(log.opened_at).toLocaleTimeString()}</span>
                                                 ) : (
-                                                    <span className="text-slate-600">Unopened</span>
+                                                    <span className="text-slate-400 dark:text-slate-600">Unopened</span>
                                                 )}
                                             </td>
                                             <td className="py-3 px-4 text-xs">
                                                 {log.clicked_at ? (
-                                                    <span className="text-amber-400 font-semibold">{new Date(log.clicked_at).toLocaleTimeString()}</span>
+                                                    <span className="text-amber-600 dark:text-amber-400 font-semibold">{new Date(log.clicked_at).toLocaleTimeString()}</span>
                                                 ) : (
-                                                    <span className="text-slate-600">No clicks</span>
+                                                    <span className="text-slate-400 dark:text-slate-600">No clicks</span>
                                                 )}
                                             </td>
                                             <td className="py-3 px-4 text-xs font-mono text-slate-500">{log.ip_address || '127.0.0.1'}</td>

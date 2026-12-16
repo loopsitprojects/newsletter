@@ -3,7 +3,6 @@ import ImageUploaderField from './ImageUploaderField';
 import {
     Sparkles,
     Image as ImageIcon,
-    Type,
     Link2,
     Eye,
     Code,
@@ -14,7 +13,6 @@ import {
     Building2,
     Share2,
     Megaphone,
-    FileText,
     LayoutTemplate,
     Check,
     X,
@@ -41,7 +39,6 @@ export const LOOPS_LOGO_PALETTE = [
 const defaultFields = {
     templateWidth: '760',
     theme: 'dark',
-    preheader: 'Discover our latest updates, products, news and special offers.',
     headerLayout: 'side-by-side',
     logoAlign: 'left',
     heroAlign: 'left',
@@ -53,17 +50,11 @@ const defaultFields = {
     edition: 'October Edition',
     headerTitle: "What's New This Month?",
     headerSubtitle: 'Discover our latest updates, products, news and special offers.',
-    headerButtonText: 'Explore More',
-    headerButtonUrl: 'https://example.com',
-    headerButtonColor: '#ff0878',
-    headerImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1280&h=720&fit=crop&q=80',
-    introGreeting: 'Hello {{first_name}},',
-    introText: "Here are the latest updates, highlights and news from our team. It's been a busy month — we hope you enjoy what we've been working on.",
     showFeatured: true,
     featuredLayout: 'columns',
     featuredImageHeight: '240',
     featuredCardHeight: '440',
-    featuredLinkAlign: 'flow',
+    featuredLinkAlign: 'bottom',
     featuredItems: [
         {
             badge: 'Featured',
@@ -173,9 +164,6 @@ const compileHtml = (f) => {
     const headerTitleColor = isDark ? '#ffffff' : '#151a29';
     const headerSubtitleColor = isDark ? '#cbd5e1' : '#636978';
     const headerEditionColor = isDark ? '#2fd0ca' : brandColor;
-
-    const introTitleColor = isDark ? '#f8fafc' : '#151a29';
-    const introTextColor = isDark ? '#94a3b8' : '#636978';
 
     const featuredBg = isDark ? '#090d16' : '#f5f7fb';
     const featuredCardBg = isDark ? '#131c2e' : '#ffffff';
@@ -597,12 +585,6 @@ const compileHtml = (f) => {
 </head>
 <body style="margin: 0; padding: 0; background-color: ${outerBg}; font-family: ${fontStack}; color: ${isDark ? '#f8fafc' : '#151a29'}; line-height: 1.6; -webkit-font-smoothing: antialiased;">
 
-    <!-- Hidden Preheader Preview Text -->
-    ${f.preheader ? `
-    <div style="display: none; max-height: 0px; overflow: hidden; font-size: 1px; line-height: 1px; color: #fff; opacity: 0;">
-        ${escapeHtml(f.preheader)} &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
-    </div>` : ''}
-
     <!-- Outer Wrapper -->
     <table role="presentation" class="outer-table" data-theme="${theme}" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${outerBg}; padding: 36px 12px;">
         <tr>
@@ -644,24 +626,14 @@ const compileHtml = (f) => {
                                         <h1 class="header-title-white" style="margin: 0; font-family: ${fontStack}; font-size: 26px; font-weight: 700; color: ${headerTitleColor} !important; line-height: 1.25; letter-spacing: -0.3px; text-align: right;">
                                             ${escapeHtml(f.headerTitle)}
                                         </h1>` : ''}
-                                        ${f.edition ? `
-                                        <p class="header-edition-text" style="margin: 6px 0 0 0; font-family: ${fontStack}; font-size: 11px; font-weight: 700; color: ${headerEditionColor}; text-transform: uppercase; letter-spacing: 2px; text-align: right; white-space: nowrap;">
-                                            ${escapeHtml(f.edition)}
-                                        </p>` : ''}
                                         ${f.headerSubtitle ? `
                                         <p class="header-subtitle-white" style="margin: 8px 0 0 0; font-family: ${fontStack}; font-size: 13.5px; color: ${headerSubtitleColor} !important; line-height: 1.5; text-align: right; max-width: 440px; margin-left: auto;">
                                             ${escapeHtml(f.headerSubtitle)}
                                         </p>` : ''}
-                                        ${f.headerButtonText ? `
-                                        <table role="presentation" border="0" cellspacing="0" cellpadding="0" align="right" class="header-btn-table" style="margin: 14px 0 0 auto;">
-                                            <tr>
-                                                <td align="center" style="border-radius: 9999px; background-color: ${escapeHtml(f.headerButtonColor || '#ff0878')};">
-                                                    <a class="header-btn-link" href="${escapeHtml(cleanUrl(f.headerButtonUrl || '#'))}" target="_blank" style="font-family: ${fontStack}; font-size: 12.5px; font-weight: 700; color: #ffffff; text-decoration: none; padding: 9px 22px; border-radius: 9999px; display: inline-block; border: 1px solid ${escapeHtml(f.headerButtonColor || '#ff0878')}; box-shadow: 0 4px 12px rgba(255, 8, 120, 0.25);">
-                                                        ${escapeHtml(f.headerButtonText)}
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        </table>` : ''}
+                                        ${f.edition ? `
+                                        <p class="header-edition-text" style="margin: 8px 0 0 0; font-family: ${fontStack}; font-size: 11px; font-weight: 700; color: ${headerEditionColor}; text-transform: uppercase; letter-spacing: 2px; text-align: right; white-space: nowrap;">
+                                            ${escapeHtml(f.edition)}
+                                        </p>` : ''}
                                     </td>
                                 </tr>
                             </table>` : `
@@ -689,59 +661,29 @@ const compileHtml = (f) => {
                         </td>
                     </tr>
 
-                    <!-- Hero Section (banner image for side-by-side, or full hero when stacked) -->
-                    ${isSideBySide ? (f.headerImage ? `
-                    <tr>
-                        <td style="padding: 24px 36px 12px 36px;" class="mobile-padding">
-                            <img class="mobile-img" src="${escapeHtml(cleanUrl(f.headerImage))}" alt="Hero Banner" width="${maxWidth - 72}" style="width: 100%; max-width: ${maxWidth - 72}px; height: auto; display: block; border-radius: 14px; border: 0;" />
-                        </td>
-                    </tr>` : '') : `
+                    <!-- Hero Section (full hero when stacked) -->
+                    ${isSideBySide ? '' : `
                     <tr>
                         <td align="${heroAlign}" style="padding: 36px 36px 32px 36px; text-align: ${heroAlign};" class="mobile-padding">
                             ${f.headerTitle ? `
                             <h1 class="mobile-headline" style="margin: 0; font-family: ${fontStack}; font-size: 40px; font-weight: 700; color: ${headerTitleColor}; line-height: 1.2; letter-spacing: -0.5px; text-align: ${heroAlign};">
                                 ${escapeHtml(f.headerTitle)}
                             </h1>` : ''}
-                            ${f.edition ? `
-                            <p style="margin: 10px 0 0 0; font-family: ${fontStack}; font-size: 11px; font-weight: 700; color: ${headerEditionColor}; text-transform: uppercase; letter-spacing: 2.2px; text-align: ${heroAlign};">
-                                ${escapeHtml(f.edition)}
-                            </p>` : ''}
                             ${f.headerSubtitle ? `
                             <p style="margin: ${heroAlign === 'center' ? '14px auto 0 auto' : '14px 0 0 0'}; max-width: ${heroAlign === 'center' ? '480px' : '580px'}; font-family: ${fontStack}; font-size: 15px; color: ${headerSubtitleColor}; line-height: 1.6; text-align: ${heroAlign};">
                                 ${escapeHtml(f.headerSubtitle)}
                             </p>` : ''}
-                            
-                            ${f.headerButtonText ? `
-                            <table role="presentation" border="0" cellspacing="0" cellpadding="0" align="${heroAlign}" style="margin: ${heroBtnMargin};">
-                                <tr>
-                                    <td align="center" style="border-radius: 9999px; background-color: ${escapeHtml(f.headerButtonColor || '#ff0878')};">
-                                        <a href="${escapeHtml(cleanUrl(f.headerButtonUrl || '#'))}" target="_blank" style="font-family: ${fontStack}; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: none; padding: 13px 32px; border-radius: 9999px; display: inline-block; border: 1px solid ${escapeHtml(f.headerButtonColor || '#ff0878')}; box-shadow: 0 4px 12px rgba(255, 8, 120, 0.25);">
-                                            ${escapeHtml(f.headerButtonText)}
-                                        </a>
-                                    </td>
-                                </tr>
-                            </table>` : ''}
-
-                            ${f.headerImage ? `
-                            <div style="margin-top: 32px;">
-                                <img class="mobile-img" src="${escapeHtml(cleanUrl(f.headerImage))}" alt="Hero Banner" width="${maxWidth - 72}" style="width: 100%; max-width: ${maxWidth - 72}px; height: auto; display: block; border-radius: 16px; border: 0;" />
-                            </div>` : ''}
+                            ${f.edition ? `
+                            <p class="header-edition-text" style="margin: 12px 0 0 0; font-family: ${fontStack}; font-size: 11px; font-weight: 700; color: ${headerEditionColor}; text-transform: uppercase; letter-spacing: 2.2px; text-align: ${heroAlign};">
+                                ${escapeHtml(f.edition)}
+                            </p>` : ''}
                         </td>
                     </tr>`}
-
-                    <!-- Intro Section -->
-                    ${(f.introGreeting || f.introText) ? `
-                    <tr>
-                        <td style="padding: 24px 36px 28px 36px;" class="mobile-padding">
-                            ${f.introGreeting ? `<p class="dark-text-main" style="margin: 0; font-family: ${fontStack}; font-size: 18px; font-weight: 700; color: ${introTitleColor};">${escapeHtml(f.introGreeting)}</p>` : ''}
-                            ${f.introText ? `<p class="dark-text-muted" style="margin: 8px 0 0 0; font-family: ${fontStack}; font-size: 15px; color: ${introTextColor}; line-height: 1.65;">${escapeHtml(f.introText)}</p>` : ''}
-                        </td>
-                    </tr>` : ''}
 
                     <!-- Featured Section -->
                     ${(f.showFeatured !== false && getFeaturedItems(f).length > 0) ? `
                     <tr>
-                        <td style="background-color: ${featuredBg}; padding: 28px 32px;" class="mobile-padding dark-bg-featured" data-featured-layout="${(f.featuredLayout || 'columns') !== 'rows' ? 'columns' : 'rows'}" data-featured-img-height="${featImgHeight}" data-featured-card-height="${f.featuredCardHeight || '440'}" data-featured-link-align="${f.featuredLinkAlign || 'flow'}">
+                        <td style="background-color: ${featuredBg}; padding: 28px 32px;" class="mobile-padding dark-bg-featured" data-featured-layout="${(f.featuredLayout || 'columns') !== 'rows' ? 'columns' : 'rows'}" data-featured-img-height="${featImgHeight}" data-featured-card-height="${f.featuredCardHeight || '440'}" data-featured-link-align="bottom">
                             ${(() => {
                                 const items = getFeaturedItems(f);
                                 const isColumns = (f.featuredLayout || 'columns') !== 'rows';
@@ -762,12 +704,11 @@ const compileHtml = (f) => {
                                 };
 
                                 const renderColumnCard = (item, idx) => {
-                                    const isFlowLink = (f.featuredLinkAlign !== 'bottom');
                                     const cardHeightValNum = (f.featuredCardHeight && f.featuredCardHeight !== 'auto')
                                         ? parseInt(f.featuredCardHeight, 10)
                                         : 440;
-                                    const cardHeightAttr = (!isFlowLink && cardHeightValNum) ? `height="${cardHeightValNum}"` : '';
-                                    const cardHeightStyle = (!isFlowLink && cardHeightValNum) ? `height: 100%; min-height: ${cardHeightValNum}px;` : '';
+                                    const cardHeightAttr = cardHeightValNum ? `height="${cardHeightValNum}"` : '';
+                                    const cardHeightStyle = cardHeightValNum ? `height: 100%; min-height: ${cardHeightValNum}px;` : '';
 
                                     return `
                             <table class="featured-card" data-featured-card="true" role="presentation" width="100%" ${cardHeightAttr} border="0" cellspacing="0" cellpadding="0" style="background-color: ${featuredCardBg}; border-radius: 16px; overflow: hidden; border: ${featuredCardBorder}; border-collapse: separate; ${cardHeightStyle} box-shadow: 0 4px 14px rgba(0,0,0,0.03);">
@@ -779,7 +720,7 @@ const compileHtml = (f) => {
                                         </td>
                                     </tr>` : ''}
                                     <tr class="featured-card-body-tr">
-                                        <td valign="top" style="padding: 18px 18px ${isFlowLink ? '18px' : '6px'} 18px; vertical-align: top;" class="mobile-padding featured-card-body-td">
+                                        <td valign="top" style="padding: 18px 18px 6px 18px; vertical-align: top;" class="mobile-padding featured-card-body-td">
                                             <div class="featured-card-content">
                                                 ${renderBadge(item, idx)}
                                                 ${item.title ? `
@@ -790,16 +731,10 @@ const compileHtml = (f) => {
                                                 <p class="dark-text-muted" style="margin: 6px 0 0 0; font-family: ${fontStack}; font-size: 13.5px; color: ${featuredTextColor}; line-height: 1.55;">
                                                     ${escapeHtml(item.text)}
                                                 </p>` : ''}
-                                                ${(item.linkText && isFlowLink) ? `
-                                                <div style="margin-top: 10px; margin-bottom: 0;">
-                                                    <a href="${escapeHtml(cleanUrl(item.linkUrl || '#'))}" target="_blank" style="font-family: ${fontStack}; font-size: 13.5px; font-weight: 700; color: ${brandColor}; text-decoration: none; display: inline-block;">
-                                                        ${escapeHtml(item.linkText)}
-                                                    </a>
-                                                </div>` : ''}
                                             </div>
                                         </td>
                                     </tr>
-                                    ${(!isFlowLink && item.linkText) ? `
+                                    ${item.linkText ? `
                                     <tr class="featured-card-action-tr" height="32">
                                         <td valign="bottom" height="32" style="padding: 0 18px 14px 18px; vertical-align: bottom; height: 32px;" class="featured-card-action-td">
                                             <div class="featured-card-action">
@@ -808,10 +743,10 @@ const compileHtml = (f) => {
                                                 </a>
                                             </div>
                                         </td>
-                                    </tr>` : (!isFlowLink ? `
+                                    </tr>` : `
                                     <tr height="14">
                                         <td height="14" style="height: 14px; padding: 0;">&nbsp;</td>
-                                    </tr>` : '')}
+                                    </tr>`}
                                 </tbody>
                             </table>`;
                                 };
@@ -1009,10 +944,6 @@ const extractFieldsFromHtml = (htmlStr) => {
 
         const cleanExtract = (url) => (url ? String(url).replace(/^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?\//i, '/') : '');
 
-        // Preheader
-        const preheaderDiv = doc.querySelector('div[style*="display: none"]');
-        const preheader = preheaderDiv ? preheaderDiv.textContent.replace(/&zwnj;|\s+/g, ' ').trim() : '';
-
         // Theme Detection (Dark vs Light)
         const themeAttr = doc.querySelector('[data-theme]')?.getAttribute('data-theme');
         const headerCell = doc.querySelector('td.header-cell, td.dark-header, td.light-header, td[style*="background-color: #0b0f19"], td[style*="background-color:#0b0f19"]');
@@ -1080,33 +1011,6 @@ const extractFieldsFromHtml = (htmlStr) => {
         const heroTd = h1?.closest('td');
         const heroAlign = heroTd?.getAttribute('align') || (heroTd?.style?.textAlign) || 'left';
 
-        // Hero Button
-        const heroBtn = doc.querySelector('table[style*="margin: 24px auto"] a, a[style*="Explore More"], td[align="center"] table a');
-        const headerButtonText = heroBtn ? heroBtn.textContent.trim() : '';
-        const headerButtonUrl = heroBtn ? heroBtn.getAttribute('href') || '' : '';
-        let headerButtonColor = '#ff0878';
-        if (heroBtn) {
-            const btnColorMatch = heroBtn.parentElement?.getAttribute('style')?.match(/background-color:\s*(#[0-9a-fA-F]{3,6})/i) ||
-                                  heroBtn.getAttribute('style')?.match(/background-color:\s*(#[0-9a-fA-F]{3,6})/i);
-            if (btnColorMatch && btnColorMatch[1]) headerButtonColor = btnColorMatch[1];
-        }
-
-        // Hero Image
-        const heroImg = doc.querySelector('img[alt*="workspace"], img[alt*="Banner"], img.mobile-img, table tr:nth-child(2) img');
-        const headerImage = cleanExtract(heroImg ? heroImg.getAttribute('src') || '' : '');
-
-        // Intro Greeting & Text
-        const introGreetingP = doc.querySelector('p[style*="font-size: 18px"], p[style*="font-weight: 700"]');
-        let introGreeting = '';
-        let introText = '';
-        if (introGreetingP && (introGreetingP.textContent.includes('Hello') || introGreetingP.textContent.includes('Welcome'))) {
-            introGreeting = introGreetingP.textContent.trim();
-            const introTextP = introGreetingP.nextElementSibling;
-            if (introTextP && introTextP.tagName === 'P') {
-                introText = introTextP.textContent.trim();
-            }
-        }
-
         // Featured Section
         let featuredTables = Array.from(doc.querySelectorAll('table.featured-card, table[data-featured-card="true"]'));
         if (featuredTables.length === 0) {
@@ -1134,9 +1038,6 @@ const extractFieldsFromHtml = (htmlStr) => {
                 if (matchH && matchH[1] && matchH[1] !== '560' && matchH[1] !== '460') detectedFeaturedCardHeight = matchH[1];
             }
         }
-
-        const linkAlignAttr = doc.querySelector('[data-featured-link-align]')?.getAttribute('data-featured-link-align');
-        let detectedFeaturedLinkAlign = linkAlignAttr || 'flow';
 
         const imgHeightAttr = doc.querySelector('[data-featured-img-height]')?.getAttribute('data-featured-img-height');
         let detectedFeaturedImgHeight = imgHeightAttr || '240';
@@ -1326,7 +1227,6 @@ const extractFieldsFromHtml = (htmlStr) => {
         return {
             templateWidth: templateWidth || defaultFields.templateWidth,
             theme: detectedTheme || 'dark',
-            preheader: preheader || defaultFields.preheader,
             headerLayout: detectedHeaderLayout || 'side-by-side',
             logoAlign: logoAlign || defaultFields.logoAlign || 'left',
             heroAlign: heroAlign || defaultFields.heroAlign || 'left',
@@ -1338,17 +1238,11 @@ const extractFieldsFromHtml = (htmlStr) => {
             edition: edition || defaultFields.edition,
             headerTitle: headerTitle || defaultFields.headerTitle,
             headerSubtitle: headerSubtitle || defaultFields.headerSubtitle,
-            headerButtonText: headerButtonText || defaultFields.headerButtonText,
-            headerButtonUrl: headerButtonUrl || defaultFields.headerButtonUrl,
-            headerButtonColor: headerButtonColor || '#ff0878',
-            headerImage: headerImage || defaultFields.headerImage,
-            introGreeting: introGreeting || defaultFields.introGreeting,
-            introText: introText || defaultFields.introText,
             showFeatured: showFeatured,
             featuredLayout: detectedFeaturedLayout || 'columns',
             featuredImageHeight: detectedFeaturedImgHeight || defaultFields.featuredImageHeight || '240',
             featuredCardHeight: detectedFeaturedCardHeight || defaultFields.featuredCardHeight || '440',
-            featuredLinkAlign: detectedFeaturedLinkAlign || defaultFields.featuredLinkAlign || 'flow',
+            featuredLinkAlign: 'bottom',
             featuredItems: featuredItems.length > 0 ? featuredItems : defaultFields.featuredItems,
             featuredBadge: featuredItems[0]?.badge || defaultFields.featuredBadge,
             featuredTitle: featuredItems[0]?.title || defaultFields.featuredTitle,
@@ -1822,7 +1716,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
     return (
         <div className="space-y-4">
             {/* Top Toolbar: Switcher & Device Controls */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-3 rounded-2xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-2xl">
                 <div className="flex flex-wrap items-center gap-2">
                     <button
                         type="button"
@@ -1835,7 +1729,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center ${
                             editorMode === 'visual'
                                 ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                                : 'bg-slate-800 text-slate-400 hover:text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900 dark:border-transparent dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white'
                         }`}
                     >
                         <Sparkles className="h-3.5 w-3.5 mr-1.5 text-amber-300" /> Easy Visual Editor (No Code)
@@ -1847,7 +1741,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center ${
                             editorMode === 'code'
                                 ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                                : 'bg-slate-800 text-slate-400 hover:text-white'
+                                : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900 dark:border-transparent dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white'
                         }`}
                     >
                         <Code className="h-3.5 w-3.5 mr-1.5 text-indigo-400" /> HTML Code
@@ -1857,25 +1751,25 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                         <button
                             type="button"
                             onClick={() => setIsTemplateModalOpen(true)}
-                            className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700 text-indigo-300 border border-indigo-500/30 transition flex items-center"
+                            className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-indigo-700 border border-indigo-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-indigo-300 dark:border-indigo-500/30 transition flex items-center"
                         >
-                            <LayoutTemplate className="h-3.5 w-3.5 mr-1.5 text-indigo-400" /> Select Template
+                            <LayoutTemplate className="h-3.5 w-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Select Template
                         </button>
                     )}
 
                     <button
                         type="button"
                         onClick={handleOpenSaveModal}
-                        className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition flex items-center shadow-sm"
+                        className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 dark:bg-emerald-600/20 dark:hover:bg-emerald-600/30 dark:text-emerald-300 dark:border-emerald-500/40 transition flex items-center shadow-sm"
                         title="Save your customized content as a reusable template preset in your library"
                     >
-                        <BookmarkPlus className="h-3.5 w-3.5 mr-1.5 text-emerald-400" /> Save as Template
+                        <BookmarkPlus className="h-3.5 w-3.5 mr-1.5 text-emerald-600 dark:text-emerald-400" /> Save as Template
                     </button>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                    <div className="flex items-center space-x-1 bg-slate-900 border border-slate-800 p-1 rounded-xl">
-                        <span className="text-[10px] text-slate-400 font-bold px-1.5 uppercase tracking-wider">Desktop Width:</span>
+                    <div className="flex items-center space-x-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 rounded-xl">
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold px-1.5 uppercase tracking-wider">Desktop Width:</span>
                         {[
                             { label: '680px', val: '680' },
                             { label: '760px (Standard)', val: '760' },
@@ -1889,13 +1783,13 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                 className={`px-2 py-0.5 rounded-lg text-xs font-bold transition ${
                                     (fields.templateWidth || '760') === w.val
                                         ? 'bg-indigo-600 text-white shadow-sm'
-                                        : 'text-slate-400 hover:text-slate-200'
+                                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                                 }`}
                             >
                                 {w.label}
                             </button>
                         ))}
-                        <div className="flex items-center pl-1.5 pr-1 border-l border-slate-800">
+                        <div className="flex items-center pl-1.5 pr-1 border-l border-slate-200 dark:border-slate-800">
                             <input
                                 type="number"
                                 min="500"
@@ -1903,20 +1797,20 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                 step="10"
                                 value={fields.templateWidth || '760'}
                                 onChange={(e) => updateField('templateWidth', e.target.value)}
-                                className="w-14 bg-slate-800 border border-slate-700 rounded-md px-1 py-0.5 text-xs text-white text-center font-mono font-bold"
+                                className="w-14 bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-md px-1 py-0.5 text-xs dark:text-white text-center font-mono font-bold"
                                 title="Custom Desktop Width in pixels"
                             />
-                            <span className="text-[10px] text-slate-400 font-semibold ml-1">px</span>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold ml-1">px</span>
                         </div>
                     </div>
 
                     <div className="flex items-center space-x-2">
-                        <span className="text-[11px] text-slate-400 font-semibold mr-1">Device:</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mr-1">Device:</span>
                         <button
                             type="button"
                             onClick={() => setPreviewDevice('desktop')}
                             className={`p-1.5 rounded-lg transition ${
-                                previewDevice === 'desktop' ? 'bg-indigo-600/30 text-indigo-400 border border-indigo-500/40' : 'text-slate-500 hover:text-white'
+                                previewDevice === 'desktop' ? 'bg-indigo-50 text-indigo-600 border border-indigo-200 dark:bg-indigo-600/30 dark:text-indigo-400 dark:border-indigo-500/40' : 'text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-white'
                             }`}
                             title="Desktop Preview"
                         >
@@ -1926,7 +1820,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                             type="button"
                             onClick={() => setPreviewDevice('mobile')}
                             className={`p-1.5 rounded-lg transition ${
-                                previewDevice === 'mobile' ? 'bg-indigo-600/30 text-indigo-400 border border-indigo-500/40' : 'text-slate-500 hover:text-white'
+                                previewDevice === 'mobile' ? 'bg-indigo-50 text-indigo-600 border border-indigo-200 dark:bg-indigo-600/30 dark:text-indigo-400 dark:border-indigo-500/40' : 'text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-white'
                             }`}
                             title="Mobile Preview"
                         >
@@ -1934,15 +1828,15 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                         </button>
                     </div>
 
-                    <div className="flex items-center space-x-1 pl-2 border-l border-slate-800">
-                        <span className="text-[11px] text-slate-400 font-semibold mr-1">Theme:</span>
+                    <div className="flex items-center space-x-1 pl-2 border-l border-slate-200 dark:border-slate-800">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mr-1">Theme:</span>
                         <button
                             type="button"
                             onClick={() => handleThemeChange('light')}
                             className={`p-1.5 rounded-lg transition ${
                                 (fields.theme || previewTheme) === 'light'
-                                    ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm'
-                                    : 'text-slate-500 hover:text-white'
+                                    ? 'bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-500/20 dark:text-amber-400 dark:border-amber-500/40 shadow-sm'
+                                    : 'text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-white'
                             }`}
                             title="Light Mode (White header & clean background)"
                         >
@@ -1953,8 +1847,8 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                             onClick={() => handleThemeChange('dark')}
                             className={`p-1.5 rounded-lg transition ${
                                 (fields.theme || previewTheme) === 'dark'
-                                    ? 'bg-indigo-600/30 text-indigo-400 border border-indigo-500/40 shadow-sm'
-                                    : 'text-slate-500 hover:text-white'
+                                    ? 'bg-indigo-50 text-indigo-600 border border-indigo-200 dark:bg-indigo-600/30 dark:text-indigo-400 dark:border-indigo-500/40 shadow-sm'
+                                    : 'text-slate-400 hover:text-slate-900 dark:text-slate-500 dark:hover:text-white'
                             }`}
                             title="Dark Mode (Deep contrast header & cards)"
                         >
@@ -1971,30 +1865,30 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                     {editorMode === 'visual' ? (
                         <div className="space-y-4">
                             {/* Newsletter Theme Selector */}
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+                            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
                                 <div className="flex items-center justify-between">
-                                    <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                        <Palette className="h-3.5 w-3.5 mr-1.5 text-indigo-400" /> Newsletter Theme
+                                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center">
+                                        <Palette className="h-3.5 w-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Newsletter Theme
                                     </h4>
                                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
                                         (fields.theme || previewTheme) === 'dark'
-                                            ? 'bg-indigo-950/80 text-indigo-300 border border-indigo-700/50'
-                                            : 'bg-amber-950/40 text-amber-300 border border-amber-700/40'
+                                            ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-700/50'
+                                            : 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/40'
                                     }`}>
                                         {(fields.theme || previewTheme) === 'dark' ? 'Dark Theme' : 'Light Theme'}
                                     </span>
                                 </div>
-                                <div className="grid grid-cols-2 gap-2 bg-slate-800/80 p-1.5 rounded-xl border border-slate-700/50">
+                                <div className="grid grid-cols-2 gap-2 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700/50">
                                     <button
                                         type="button"
                                         onClick={() => handleThemeChange('light')}
                                         className={`py-2 px-3 text-xs font-bold rounded-lg transition flex items-center justify-center space-x-2 ${
                                             (fields.theme || previewTheme) === 'light'
-                                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-sm'
-                                                : 'text-slate-400 hover:text-white'
+                                                ? 'bg-amber-50 text-amber-700 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/50 shadow-sm'
+                                                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                                         }`}
                                     >
-                                        <Sun className="h-4 w-4 text-amber-400" />
+                                        <Sun className="h-4 w-4 text-amber-500 dark:text-amber-400" />
                                         <span>Light Theme</span>
                                     </button>
                                     <button
@@ -2003,39 +1897,25 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                         className={`py-2 px-3 text-xs font-bold rounded-lg transition flex items-center justify-center space-x-2 ${
                                             (fields.theme || previewTheme) === 'dark'
                                                 ? 'bg-indigo-600 text-white shadow-sm'
-                                                : 'text-slate-400 hover:text-white'
+                                                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                                         }`}
                                     >
-                                        <Moon className="h-4 w-4 text-indigo-300" />
+                                        <Moon className="h-4 w-4 text-indigo-500 dark:text-indigo-300" />
                                         <span>Dark Theme</span>
                                     </button>
                                 </div>
                             </div>
 
-                            {/* Preheader Section */}
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2">
-                                <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                    <FileText className="h-3.5 w-3.5 mr-1.5 text-indigo-400" /> Inbox Preheader Snippet
-                                </h4>
-                                <input
-                                    type="text"
-                                    value={fields.preheader || ''}
-                                    onChange={(e) => updateField('preheader', e.target.value)}
-                                    placeholder="Preview snippet shown in recipient inbox..."
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
-                                />
-                            </div>
-
                             {/* Company Logo & Branding */}
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3.5">
+                            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3.5">
                                 <div className="flex items-center justify-between">
-                                    <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                        <Building2 className="h-3.5 w-3.5 mr-1.5 text-indigo-400" /> Header Logo & Branding
+                                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center">
+                                        <Building2 className="h-3.5 w-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Header Logo & Branding
                                     </h4>
                                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
                                         (fields.theme || previewTheme) === 'dark'
-                                            ? 'text-indigo-300 bg-indigo-500/10 border border-indigo-500/20'
-                                            : 'text-amber-300 bg-amber-500/10 border border-amber-500/20'
+                                            ? 'text-indigo-700 bg-indigo-50 border border-indigo-200 dark:text-indigo-300 dark:bg-indigo-500/10 dark:border-indigo-500/20'
+                                            : 'text-amber-700 bg-amber-50 border border-amber-200 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-500/20'
                                     }`}>
                                         {(fields.theme || previewTheme) === 'dark' ? 'Dark Header Bar' : 'Light Header Bar'}
                                     </span>
@@ -2043,8 +1923,8 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
 
                                 {/* Header Style Layout */}
                                 <div>
-                                    <label className="block text-[10px] text-slate-400 mb-1.5 font-semibold">Header Layout Style</label>
-                                    <div className="grid grid-cols-2 gap-1 bg-slate-800 p-1 rounded-xl">
+                                    <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1.5 font-semibold">Header Layout Style</label>
+                                    <div className="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                                         {[
                                             { id: 'side-by-side', label: 'Side-by-Side (Logo + Title)' },
                                             { id: 'stacked', label: 'Stacked (Logo Above)' },
@@ -2056,7 +1936,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                 className={`py-1 text-[11px] font-bold rounded-lg transition flex items-center justify-center ${
                                                     (fields.headerLayout || 'side-by-side') === id
                                                         ? 'bg-indigo-600 text-white shadow-sm'
-                                                        : 'text-slate-400 hover:text-white'
+                                                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                                                 }`}
                                             >
                                                 {label}
@@ -2067,8 +1947,8 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
 
                                 {/* Logo Alignment */}
                                 <div>
-                                    <label className="block text-[10px] text-slate-400 mb-1.5 font-semibold">Header Logo Alignment</label>
-                                    <div className="grid grid-cols-3 gap-1 bg-slate-800 p-1 rounded-xl">
+                                    <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1.5 font-semibold">Header Logo Alignment</label>
+                                    <div className="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                                         {[
                                             { id: 'left', label: 'Left', icon: AlignLeft },
                                             { id: 'center', label: 'Center', icon: AlignCenter },
@@ -2081,7 +1961,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                 className={`py-1 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1 ${
                                                     (fields.logoAlign || 'left') === id
                                                         ? 'bg-indigo-600 text-white shadow-sm'
-                                                        : 'text-slate-400 hover:text-white'
+                                                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                                                 }`}
                                             >
                                                 <Icon className="h-3 w-3" /> {label}
@@ -2102,11 +1982,11 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                             placeholder="/images/loops-logo-white.png"
                                         />
                                         <div className="flex items-center justify-between pt-0.5">
-                                            <span className="text-[10px] text-slate-400">Quick preset:</span>
+                                            <span className="text-[10px] text-slate-500 dark:text-slate-400">Quick preset:</span>
                                             <button
                                                 type="button"
                                                 onClick={() => updateField('brandLogoDarkUrl', '/images/loops-logo-white.png?v=3')}
-                                                className="px-2 py-0.5 text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded border border-slate-700"
+                                                className="px-2 py-0.5 text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-indigo-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-indigo-300 rounded dark:border-slate-700"
                                             >
                                                 Loops White Logo
                                             </button>
@@ -2123,11 +2003,11 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                             placeholder="/images/loops-logo-dark.png"
                                         />
                                         <div className="flex items-center justify-between pt-0.5">
-                                            <span className="text-[10px] text-slate-400">Quick preset:</span>
+                                            <span className="text-[10px] text-slate-500 dark:text-slate-400">Quick preset:</span>
                                             <button
                                                 type="button"
                                                 onClick={() => updateField('brandLogoUrl', '/images/loops-logo-dark.png')}
-                                                className="px-2 py-0.5 text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 rounded border border-slate-700"
+                                                className="px-2 py-0.5 text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-amber-700 border border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-amber-300 rounded dark:border-slate-700"
                                             >
                                                 Loops Dark Logo
                                             </button>
@@ -2138,10 +2018,10 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                 {/* Header Logo Size Controls */}
                                 <div>
                                     <div className="flex items-center justify-between mb-1.5">
-                                        <label className="text-[10px] text-slate-400 font-semibold flex items-center">
+                                        <label className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold flex items-center">
                                             Header Logo Size
                                         </label>
-                                        <span className="text-[10px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">
+                                        <span className="text-[10px] font-mono text-slate-700 bg-slate-100 border border-slate-200 dark:text-slate-300 dark:bg-slate-800 px-1.5 py-0.5 rounded dark:border-slate-700">
                                             {fields.logoHeight || '64'}px height
                                         </span>
                                     </div>
@@ -2159,13 +2039,13 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                 className={`flex-1 py-1.5 text-[11px] font-bold rounded-lg transition ${
                                                     (fields.logoHeight || '64') === val
                                                         ? 'bg-indigo-600 text-white shadow-sm'
-                                                        : 'bg-slate-800 text-slate-400 hover:text-white'
+                                                        : 'bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white'
                                                 }`}
                                             >
                                                 {label}
                                             </button>
                                         ))}
-                                        <div className="flex items-center pl-1 border-l border-slate-800">
+                                        <div className="flex items-center pl-1 border-l border-slate-200 dark:border-slate-800">
                                             <input
                                                 type="number"
                                                 min="30"
@@ -2173,49 +2053,37 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                 step="2"
                                                 value={fields.logoHeight || '64'}
                                                 onChange={(e) => updateField('logoHeight', e.target.value)}
-                                                className="w-14 bg-slate-800 border border-slate-700 rounded-lg px-1.5 py-1 text-xs text-white text-center font-mono font-bold"
+                                                className="w-14 bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-1.5 py-1 text-xs dark:text-white text-center font-mono font-bold"
                                                 title="Custom Logo Height (px)"
                                             />
-                                            <span className="text-[10px] text-slate-400 ml-1 font-semibold">px</span>
+                                            <span className="text-[10px] text-slate-500 dark:text-slate-400 ml-1 font-semibold">px</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-2">
-                                    <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Company / Brand Name</label>
-                                        <input
-                                            type="text"
-                                            value={fields.brandName || ''}
-                                            onChange={(e) => updateField('brandName', e.target.value)}
-                                            placeholder="Loops Integrated"
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-bold"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Edition Tagline (Under Title)</label>
-                                        <input
-                                            type="text"
-                                            value={fields.edition || ''}
-                                            onChange={(e) => updateField('edition', e.target.value)}
-                                            placeholder="e.g. October Edition"
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                                        />
-                                    </div>
+                                <div>
+                                    <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Company / Brand Name</label>
+                                    <input
+                                        type="text"
+                                        value={fields.brandName || ''}
+                                        onChange={(e) => updateField('brandName', e.target.value)}
+                                        placeholder="Loops Integrated"
+                                        className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white font-bold"
+                                    />
                                 </div>
 
                                 {/* Loops Logo Color Palette Swatches */}
                                 <div>
                                     <div className="flex items-center justify-between mb-1.5">
-                                        <label className="text-[10px] text-slate-400 font-semibold flex items-center">
-                                            <Palette className="h-3 w-3 mr-1 text-indigo-400" /> Brand Theme Color (Loops Palette)
+                                        <label className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold flex items-center">
+                                            <Palette className="h-3 w-3 mr-1 text-indigo-600 dark:text-indigo-400" /> Brand Theme Color (Loops Palette)
                                         </label>
-                                        <span className="text-[10px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">
+                                        <span className="text-[10px] font-mono text-slate-700 bg-slate-100 border border-slate-200 dark:text-slate-300 dark:bg-slate-800 px-1.5 py-0.5 rounded dark:border-slate-700">
                                             {fields.brandColor || '#0057c5'}
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <div className="flex items-center gap-1.5 bg-slate-800 p-1.5 rounded-xl border border-slate-700/60">
+                                        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700/60">
                                             {LOOPS_LOGO_PALETTE.map(({ name, hex }) => {
                                                 const isSelected = (fields.brandColor || '#0057c5').toLowerCase() === hex.toLowerCase();
                                                 return (
@@ -2225,7 +2093,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                         onClick={() => updateField('brandColor', hex)}
                                                         title={`${name} (${hex})`}
                                                         className={`w-6 h-6 rounded-lg transition-all flex items-center justify-center ${
-                                                            isSelected ? 'ring-2 ring-white scale-110 shadow-lg' : 'hover:scale-105 opacity-85 hover:opacity-100'
+                                                            isSelected ? 'ring-2 ring-slate-900 dark:ring-white scale-110 shadow-lg' : 'hover:scale-105 opacity-85 hover:opacity-100'
                                                         }`}
                                                         style={{ backgroundColor: hex }}
                                                     >
@@ -2247,7 +2115,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                 value={fields.brandColor || '#0057c5'}
                                                 onChange={(e) => updateField('brandColor', e.target.value)}
                                                 placeholder="#0057c5"
-                                                className="w-full ml-1.5 bg-slate-800 border border-slate-700 rounded-xl px-2 py-1 text-xs text-white font-mono uppercase"
+                                                className="w-full ml-1.5 bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-2 py-1 text-xs dark:text-white font-mono uppercase"
                                             />
                                         </div>
                                     </div>
@@ -2255,15 +2123,15 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                             </div>
 
                             {/* Hero Story Section */}
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-                                <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                    <ImageIcon className="h-3.5 w-3.5 mr-1.5 text-sky-400" /> Hero Headline & Banner
+                            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                                <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center">
+                                    <ImageIcon className="h-3.5 w-3.5 mr-1.5 text-sky-600 dark:text-sky-400" /> Hero Headline & Banner
                                 </h4>
                                 <div className="space-y-2.5">
                                     {/* Headline & Description Alignment */}
                                     <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1.5 font-semibold">Headline & Description Alignment</label>
-                                        <div className="grid grid-cols-3 gap-1 bg-slate-800 p-1 rounded-xl">
+                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1.5 font-semibold">Headline & Description Alignment</label>
+                                        <div className="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                                             {[
                                                 { id: 'left', label: 'Left', icon: AlignLeft },
                                                 { id: 'center', label: 'Center', icon: AlignCenter },
@@ -2276,7 +2144,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                     className={`py-1 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1 ${
                                                         (fields.heroAlign || 'left') === id
                                                             ? 'bg-indigo-600 text-white shadow-sm'
-                                                            : 'text-slate-400 hover:text-white'
+                                                            : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                                                     }`}
                                                 >
                                                     <Icon className="h-3 w-3" /> {label}
@@ -2285,137 +2153,47 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Main Headline (H1 Serif)</label>
+                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Main Headline (H1 Serif)</label>
                                         <input
                                             type="text"
                                             value={fields.headerTitle || ''}
                                             onChange={(e) => updateField('headerTitle', e.target.value)}
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-bold font-serif"
+                                            className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white font-bold font-serif"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Sub-headline Description</label>
+                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Sub-headline Description</label>
                                         <textarea
                                             rows={2}
                                             value={fields.headerSubtitle || ''}
                                             onChange={(e) => updateField('headerSubtitle', e.target.value)}
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                                            className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white"
                                         />
                                     </div>
-                                    <div className="grid grid-cols-2 gap-2">
-                                        <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Hero Button Label</label>
-                                            <input
-                                                type="text"
-                                                value={fields.headerButtonText || ''}
-                                                onChange={(e) => updateField('headerButtonText', e.target.value)}
-                                                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white"
-                                            />
-                                        </div>
-                                        <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Hero Button URL</label>
-                                            <input
-                                                type="text"
-                                                value={fields.headerButtonUrl || ''}
-                                                onChange={(e) => updateField('headerButtonUrl', e.target.value)}
-                                                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white"
-                                            />
-                                        </div>
-                                    </div>
                                     <div>
-                                        <div className="flex items-center justify-between mb-1">
-                                            <label className="text-[10px] text-slate-400 font-semibold flex items-center">
-                                                <Palette className="h-3 w-3 mr-1 text-pink-400" /> Hero Button Color
-                                            </label>
-                                            <span className="text-[10px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">
-                                                {fields.headerButtonColor || '#ff0878'}
-                                            </span>
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <div className="flex items-center gap-1.5 bg-slate-800 p-1.5 rounded-xl border border-slate-700/60">
-                                                {LOOPS_LOGO_PALETTE.map(({ name, hex }) => {
-                                                    const isSelected = (fields.headerButtonColor || '#ff0878').toLowerCase() === hex.toLowerCase();
-                                                    return (
-                                                        <button
-                                                            key={hex}
-                                                            type="button"
-                                                            onClick={() => updateField('headerButtonColor', hex)}
-                                                            title={`${name} (${hex})`}
-                                                            className={`w-6 h-6 rounded-lg transition-all flex items-center justify-center ${
-                                                                isSelected ? 'ring-2 ring-white scale-110 shadow-lg' : 'hover:scale-105 opacity-85 hover:opacity-100'
-                                                            }`}
-                                                            style={{ backgroundColor: hex }}
-                                                        >
-                                                            {isSelected && <Check className="h-3.5 w-3.5 text-white stroke-[3]" />}
-                                                        </button>
-                                                    );
-                                                })}
-                                            </div>
-                                            <div className="relative flex-1 flex items-center">
-                                                <input
-                                                    type="color"
-                                                    value={fields.headerButtonColor || '#ff0878'}
-                                                    onChange={(e) => updateField('headerButtonColor', e.target.value)}
-                                                    className="w-7 h-7 rounded-lg border-0 cursor-pointer bg-transparent"
-                                                    title="Custom Button Color"
-                                                />
-                                                <input
-                                                    type="text"
-                                                    value={fields.headerButtonColor || '#ff0878'}
-                                                    onChange={(e) => updateField('headerButtonColor', e.target.value)}
-                                                    placeholder="#ff0878"
-                                                    className="w-full ml-1.5 bg-slate-800 border border-slate-700 rounded-xl px-2 py-1 text-xs text-white font-mono uppercase"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <ImageUploaderField
-                                        label="Hero Banner Image (1280 x 720 px)"
-                                        value={fields.headerImage || ''}
-                                        onChange={(url) => updateField('headerImage', url)}
-                                    />
-                                </div>
-                            </div>
-
-                            {/* Greeting & Intro */}
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-                                <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                    <Type className="h-3.5 w-3.5 mr-1.5 text-emerald-400" /> Greeting & Intro Message
-                                </h4>
-                                <div className="space-y-2">
-                                    <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Greeting Line</label>
+                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Edition Tagline</label>
                                         <input
                                             type="text"
-                                            value={fields.introGreeting || ''}
-                                            onChange={(e) => updateField('introGreeting', e.target.value)}
-                                            placeholder="Hello {{first_name}},"
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-bold"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Message Text</label>
-                                        <textarea
-                                            rows={3}
-                                            value={fields.introText || ''}
-                                            onChange={(e) => updateField('introText', e.target.value)}
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs text-white leading-relaxed"
+                                            value={fields.edition || ''}
+                                            onChange={(e) => updateField('edition', e.target.value)}
+                                            placeholder="e.g. October Edition"
+                                            className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white"
                                         />
                                     </div>
                                 </div>
                             </div>
 
                             {/* Featured Highlight Card */}
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-                                <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                                    <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                        <Megaphone className="h-3.5 w-3.5 mr-1.5 text-amber-400" /> Featured Article Cards {featuredItemsList.length > 1 ? `(${featuredItemsList.length})` : ''}
+                            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center">
+                                        <Megaphone className="h-3.5 w-3.5 mr-1.5 text-amber-500 dark:text-amber-400" /> Featured Article Cards {featuredItemsList.length > 1 ? `(${featuredItemsList.length})` : ''}
                                     </h4>
                                     <button
                                         type="button"
                                         onClick={() => updateField('showFeatured', !fields.showFeatured)}
                                         className={`text-[10px] font-semibold px-2 py-0.5 rounded transition ${
-                                            fields.showFeatured !== false ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-400'
+                                            fields.showFeatured !== false ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:border-transparent dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                                         }`}
                                     >
                                         {fields.showFeatured !== false ? 'Active' : 'Disabled'}
@@ -2425,17 +2203,17 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                 {fields.showFeatured !== false && (
                                     <div className="space-y-4">
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1.5 font-semibold">
+                                            <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1.5 font-semibold">
                                                 Card Grid Layout
                                             </label>
-                                            <div className="grid grid-cols-2 gap-1.5 bg-slate-800 p-1 rounded-xl">
+                                            <div className="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                                                 <button
                                                     type="button"
                                                     onClick={() => updateField('featuredLayout', 'columns')}
                                                     className={`py-1.5 px-2 text-xs font-bold rounded-lg transition flex items-center justify-center space-x-1.5 ${
                                                         (fields.featuredLayout || 'columns') !== 'rows'
                                                             ? 'bg-indigo-600 text-white shadow-sm'
-                                                            : 'text-slate-400 hover:text-white'
+                                                            : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                                                     }`}
                                                 >
                                                     <Columns className="h-3.5 w-3.5" />
@@ -2447,7 +2225,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                     className={`py-1.5 px-2 text-xs font-bold rounded-lg transition flex items-center justify-center space-x-1.5 ${
                                                         fields.featuredLayout === 'rows'
                                                             ? 'bg-indigo-600 text-white shadow-sm'
-                                                            : 'text-slate-400 hover:text-white'
+                                                            : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                                                     }`}
                                                 >
                                                     <Rows className="h-3.5 w-3.5" />
@@ -2456,13 +2234,13 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                             </div>
 
                                             {/* Image Height & Box Height Controls */}
-                                            <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
+                                            <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
                                                 <div>
                                                     <div className="flex items-center justify-between mb-1.5">
-                                                        <label className="text-[10px] text-slate-400 font-semibold flex items-center">
-                                                            <ImageIcon className="h-3 w-3 mr-1 text-sky-400" /> Image Height (Photo Display)
+                                                        <label className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold flex items-center">
+                                                            <ImageIcon className="h-3 w-3 mr-1 text-sky-500 dark:text-sky-400" /> Image Height (Photo Display)
                                                         </label>
-                                                        <span className="text-[10px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">
+                                                        <span className="text-[10px] font-mono text-slate-700 bg-slate-100 border border-slate-200 dark:text-slate-300 dark:bg-slate-800 px-1.5 py-0.5 rounded dark:border-slate-700">
                                                             {`${fields.featuredImageHeight || '240'}px`}
                                                         </span>
                                                     </div>
@@ -2488,13 +2266,13 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                                 className={`flex-1 py-1.5 text-[11px] font-bold rounded-lg transition ${
                                                                     (fields.featuredImageHeight || '240') === val
                                                                         ? 'bg-indigo-600 text-white shadow-sm'
-                                                                        : 'bg-slate-800 text-slate-400 hover:text-white'
+                                                                        : 'bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white'
                                                                 }`}
                                                             >
                                                                 {label}
                                                             </button>
                                                         ))}
-                                                        <div className="flex items-center pl-1 border-l border-slate-800">
+                                                        <div className="flex items-center pl-1 border-l border-slate-200 dark:border-slate-800">
                                                             <input
                                                                 type="number"
                                                                 min="120"
@@ -2511,10 +2289,10 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                                         updateField('featuredCardHeight', String(neededCardH));
                                                                     }
                                                                 }}
-                                                                className="w-14 bg-slate-800 border border-slate-700 rounded-lg px-1.5 py-1 text-xs text-white text-center font-mono font-bold"
+                                                                className="w-14 bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-1.5 py-1 text-xs dark:text-white text-center font-mono font-bold"
                                                                 title="Custom Image Height (px)"
                                                             />
-                                                            <span className="text-[10px] text-slate-400 ml-1 font-semibold">px</span>
+                                                            <span className="text-[10px] text-slate-500 dark:text-slate-400 ml-1 font-semibold">px</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -2523,10 +2301,10 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                     <div className="space-y-3">
                                                         <div>
                                                             <div className="flex items-center justify-between mb-1.5">
-                                                                <label className="text-[10px] text-slate-400 font-semibold flex items-center">
+                                                                <label className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold flex items-center">
                                                                     Card Box Height (Fixed Size)
                                                                 </label>
-                                                                <span className="text-[10px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">
+                                                                <span className="text-[10px] font-mono text-slate-700 bg-slate-100 border border-slate-200 dark:text-slate-300 dark:bg-slate-800 px-1.5 py-0.5 rounded dark:border-slate-700">
                                                                     {`${fields.featuredCardHeight || '440'}px fixed`}
                                                                 </span>
                                                             </div>
@@ -2544,13 +2322,13 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                                         className={`flex-1 py-1.5 text-[11px] font-bold rounded-lg transition ${
                                                                             (fields.featuredCardHeight || '400') === val
                                                                                 ? 'bg-indigo-600 text-white shadow-sm'
-                                                                                : 'bg-slate-800 text-slate-400 hover:text-white'
+                                                                                : 'bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white'
                                                                         }`}
                                                                     >
                                                                         {label}
                                                                     </button>
                                                                 ))}
-                                                                <div className="flex items-center pl-1 border-l border-slate-800">
+                                                                <div className="flex items-center pl-1 border-l border-slate-200 dark:border-slate-800">
                                                                     <input
                                                                         type="number"
                                                                         min="340"
@@ -2559,62 +2337,25 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                                         value={fields.featuredCardHeight || '400'}
                                                                         placeholder="px"
                                                                         onChange={(e) => updateField('featuredCardHeight', e.target.value)}
-                                                                        className="w-14 bg-slate-800 border border-slate-700 rounded-lg px-1.5 py-1 text-xs text-white text-center font-mono font-bold"
+                                                                        className="w-14 bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-1.5 py-1 text-xs dark:text-white text-center font-mono font-bold"
                                                                         title="Custom Box Height (px)"
                                                                     />
-                                                                    <span className="text-[10px] text-slate-400 ml-1 font-semibold">px</span>
+                                                                    <span className="text-[10px] text-slate-500 dark:text-slate-400 ml-1 font-semibold">px</span>
                                                                 </div>
                                                             </div>
-                                                        </div>
-
-                                                        <div>
-                                                            <div className="flex items-center justify-between mb-1.5">
-                                                                <label className="text-[10px] text-slate-400 font-semibold">
-                                                                    Read More Link Position
-                                                                </label>
-                                                            </div>
-                                                            <div className="grid grid-cols-2 gap-1.5">
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => updateField('featuredLinkAlign', 'bottom')}
-                                                                    className={`py-1.5 px-2 text-[11px] font-bold rounded-lg transition ${
-                                                                        (fields.featuredLinkAlign || 'flow') === 'bottom'
-                                                                            ? 'bg-indigo-600 text-white shadow-sm'
-                                                                                : 'bg-slate-800 text-slate-400 hover:text-white'
-                                                                    }`}
-                                                                >
-                                                                    Bottom Aligned
-                                                                </button>
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => updateField('featuredLinkAlign', 'flow')}
-                                                                    className={`py-1.5 px-2 text-[11px] font-bold rounded-lg transition ${
-                                                                        (fields.featuredLinkAlign || 'flow') === 'flow'
-                                                                            ? 'bg-indigo-600 text-white shadow-sm'
-                                                                            : 'bg-slate-800 text-slate-400 hover:text-white'
-                                                                    }`}
-                                                                >
-                                                                    Directly Under Text
-                                                                </button>
-                                                            </div>
-                                                            <p className="text-[10px] text-slate-500 mt-1">
-                                                                {(fields.featuredLinkAlign || 'flow') === 'bottom'
-                                                                    ? 'Both cards remain locked to identical equal height with reduced spacing.'
-                                                                    : 'Eliminates all empty white space between description and Read More link.'}
-                                                            </p>
                                                         </div>
                                                     </div>
                                                 )}
                                             </div>
                                         </div>
                                         {featuredItemsList.map((item, idx) => (
-                                            <div key={idx} className="bg-slate-800/40 border border-slate-700/60 rounded-xl p-3 space-y-2.5">
-                                                <div className="flex items-center justify-between border-b border-slate-700/50 pb-1.5">
+                                            <div key={idx} className="bg-slate-50 border border-slate-200 dark:bg-slate-800/40 dark:border-slate-700/60 rounded-xl p-3 space-y-2.5">
+                                                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700/50 pb-1.5">
                                                     <div className="flex items-center space-x-1.5">
-                                                        <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded">
+                                                        <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400 px-2 py-0.5 rounded">
                                                             Item #{idx + 1}
                                                         </span>
-                                                        <span className="text-[11px] font-semibold text-slate-300 truncate max-w-[140px]">
+                                                        <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate max-w-[140px]">
                                                             {item.title || 'Untitled Article'}
                                                         </span>
                                                     </div>
@@ -2622,7 +2363,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                         <button
                                                             type="button"
                                                             onClick={() => removeFeaturedItem(idx)}
-                                                            className="text-[10px] text-rose-400 hover:text-rose-300 flex items-center space-x-1 hover:bg-rose-500/10 px-2 py-0.5 rounded transition"
+                                                            className="text-[10px] text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 flex items-center space-x-1 hover:bg-rose-500/10 px-2 py-0.5 rounded transition"
                                                             title="Remove this featured item"
                                                         >
                                                             <Trash2 className="h-3 w-3" />
@@ -2633,57 +2374,57 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
 
                                                 <div className="grid grid-cols-3 gap-2">
                                                     <div>
-                                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Pill Badge</label>
+                                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Pill Badge</label>
                                                         <input
                                                             type="text"
                                                             value={item.badge || ''}
                                                             onChange={(e) => updateFeaturedItem(idx, 'badge', e.target.value)}
                                                             placeholder="Featured"
-                                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white font-bold"
+                                                            className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white font-bold"
                                                         />
                                                     </div>
                                                     <div className="col-span-2">
-                                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Article Title</label>
+                                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Article Title</label>
                                                         <input
                                                             type="text"
                                                             value={item.title || ''}
                                                             onChange={(e) => updateFeaturedItem(idx, 'title', e.target.value)}
                                                             placeholder="e.g. Discover What's New"
-                                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white font-serif font-bold"
+                                                            className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white font-serif font-bold"
                                                         />
                                                     </div>
                                                 </div>
 
                                                 <div>
-                                                    <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Description</label>
+                                                    <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Description</label>
                                                     <textarea
                                                         rows={2}
                                                         value={item.text || ''}
                                                         onChange={(e) => updateFeaturedItem(idx, 'text', e.target.value)}
                                                         placeholder="Write a brief summary of this featured highlight..."
-                                                        className="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-xs text-white"
+                                                        className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl p-2.5 text-xs dark:text-white"
                                                     />
                                                 </div>
 
                                                 <div className="grid grid-cols-2 gap-2">
                                                     <div>
-                                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Link Label</label>
+                                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Link Label</label>
                                                         <input
                                                             type="text"
                                                             value={item.linkText || ''}
                                                             onChange={(e) => updateFeaturedItem(idx, 'linkText', e.target.value)}
                                                             placeholder="Read More →"
-                                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white"
+                                                            className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white"
                                                         />
                                                     </div>
                                                     <div>
-                                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Link URL</label>
+                                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Link URL</label>
                                                         <input
                                                             type="text"
                                                             value={item.linkUrl || ''}
                                                             onChange={(e) => updateFeaturedItem(idx, 'linkUrl', e.target.value)}
                                                             placeholder="https://example.com"
-                                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white"
+                                                            className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white"
                                                         />
                                                     </div>
                                                 </div>
@@ -2699,7 +2440,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                         <button
                                             type="button"
                                             onClick={addFeaturedItem}
-                                            className="w-full py-2.5 px-3 border border-dashed border-amber-500/40 hover:border-amber-400 text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition"
+                                            className="w-full py-2.5 px-3 border border-dashed border-amber-400/70 hover:border-amber-500 text-amber-700 dark:border-amber-500/40 dark:hover:border-amber-400 dark:text-amber-400 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-500/10 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition"
                                         >
                                             <Plus className="h-3.5 w-3.5" />
                                             <span>Add Another Feature Item</span>
@@ -2709,16 +2450,16 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                             </div>
 
                             {/* Call To Action Banner */}
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-                                <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                                    <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                        <Sparkles className="h-3.5 w-3.5 mr-1.5 text-indigo-400" /> Call To Action (CTA)
+                            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center">
+                                        <Sparkles className="h-3.5 w-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Call To Action (CTA)
                                     </h4>
                                     <button
                                         type="button"
                                         onClick={() => updateField('showCta', !fields.showCta)}
                                         className={`text-[10px] font-semibold px-2 py-0.5 rounded transition ${
-                                            fields.showCta !== false ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-400'
+                                            fields.showCta !== false ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:border-transparent dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                                         }`}
                                     >
                                         {fields.showCta !== false ? 'Active' : 'Disabled'}
@@ -2728,7 +2469,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                 {fields.showCta !== false && (
                                     <div className="space-y-2.5">
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">CTA Style</label>
+                                            <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">CTA Style</label>
                                             <div className="grid grid-cols-2 gap-2">
                                                 <button
                                                     type="button"
@@ -2736,7 +2477,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                     className={`py-1.5 px-3 rounded-xl text-xs font-semibold border flex items-center justify-center space-x-1.5 transition ${
                                                         (fields.ctaStyle || 'clean') === 'clean'
                                                             ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
-                                                            : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                                                            : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700'
                                                     }`}
                                                 >
                                                     <AlignLeft className="h-3.5 w-3.5" />
@@ -2748,7 +2489,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                     className={`py-1.5 px-3 rounded-xl text-xs font-semibold border flex items-center justify-center space-x-1.5 transition ${
                                                         fields.ctaStyle === 'gradient'
                                                             ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
-                                                            : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                                                            : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700'
                                                     }`}
                                                 >
                                                     <Sparkles className="h-3.5 w-3.5" />
@@ -2758,68 +2499,68 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                         </div>
 
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">CTA Headline</label>
+                                            <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">CTA Headline</label>
                                             <input
                                                 type="text"
                                                 value={fields.ctaTitle || ''}
                                                 onChange={(e) => updateField('ctaTitle', e.target.value)}
                                                 placeholder="See Our Latest Work"
-                                                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white font-bold"
+                                                className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white font-bold"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">CTA Subtitle / Description</label>
+                                            <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">CTA Subtitle / Description</label>
                                             <textarea
                                                 rows={2}
                                                 value={fields.ctaSubtitle || ''}
                                                 onChange={(e) => updateField('ctaSubtitle', e.target.value)}
                                                 placeholder="From award-winning campaigns to new productions..."
-                                                className="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-xs text-white"
+                                                className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl p-2.5 text-xs dark:text-white"
                                             />
                                         </div>
                                         <div className="grid grid-cols-2 gap-2">
                                             <div>
-                                                <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Button Label</label>
+                                                <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Button Label</label>
                                                 <input
                                                     type="text"
                                                     value={fields.ctaButtonText || ''}
                                                     onChange={(e) => updateField('ctaButtonText', e.target.value)}
                                                     placeholder="VISIT OUR WEBSITE"
-                                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white font-bold"
+                                                    className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white font-bold"
                                                 />
                                             </div>
                                             <div>
-                                                <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Button Target URL</label>
+                                                <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Button Target URL</label>
                                                 <input
                                                     type="text"
                                                     value={fields.ctaButtonUrl || ''}
                                                     onChange={(e) => updateField('ctaButtonUrl', e.target.value)}
                                                     placeholder="https://example.com"
-                                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white"
+                                                    className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white"
                                                 />
                                             </div>
                                         </div>
 
                                         {(fields.ctaStyle || 'clean') === 'clean' && (
                                             <div>
-                                                <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Button Background Color</label>
+                                                <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Button Background Color</label>
                                                 <div className="flex items-center space-x-2">
                                                     <input
                                                         type="color"
                                                         value={fields.ctaButtonColor || '#0b0f19'}
                                                         onChange={(e) => updateField('ctaButtonColor', e.target.value)}
-                                                        className="h-8 w-8 rounded-lg bg-slate-800 border border-slate-700 cursor-pointer p-0.5"
+                                                        className="h-8 w-8 rounded-lg bg-slate-50 border border-slate-300 dark:bg-slate-800 dark:border-slate-700 cursor-pointer p-0.5"
                                                     />
                                                     <input
                                                         type="text"
                                                         value={fields.ctaButtonColor || '#0b0f19'}
                                                         onChange={(e) => updateField('ctaButtonColor', e.target.value)}
-                                                        className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white font-mono"
+                                                        className="flex-1 bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white font-mono"
                                                     />
                                                     <button
                                                         type="button"
                                                         onClick={() => updateField('ctaButtonColor', '#0b0f19')}
-                                                        className="text-[10px] text-slate-400 hover:text-white px-2 py-1 bg-slate-800 border border-slate-700 rounded-lg"
+                                                        className="text-[10px] text-slate-600 hover:text-slate-900 bg-slate-100 border border-slate-200 dark:text-slate-400 dark:hover:text-white px-2 py-1 dark:bg-slate-800 dark:border-slate-700 rounded-lg"
                                                         title="Reset to dark navy"
                                                     >
                                                         Default
@@ -2829,9 +2570,9 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                         )}
 
                                         {/* Option to Add New Button Next to it */}
-                                        <div className="pt-2.5 border-t border-slate-800/80">
+                                        <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800/80">
                                             <div className="flex items-center justify-between mb-2">
-                                                <label className="text-[10px] text-slate-300 font-semibold flex items-center">
+                                                <label className="text-[10px] text-slate-700 dark:text-slate-300 font-semibold flex items-center">
                                                     Second Button (Optional)
                                                 </label>
                                                 <button
@@ -2847,7 +2588,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                                         }
                                                     }}
                                                     className={`text-[10px] font-semibold px-2 py-0.5 rounded transition ${
-                                                        fields.showCtaSecondaryButton ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'bg-slate-800 text-slate-400 hover:text-white'
+                                                        fields.showCtaSecondaryButton ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-400 dark:border-indigo-500/30' : 'bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:text-white'
                                                     }`}
                                                 >
                                                     {fields.showCtaSecondaryButton ? 'Active' : '+ Add Button'}
@@ -2857,23 +2598,23 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                             {fields.showCtaSecondaryButton && (
                                                 <div className="grid grid-cols-2 gap-2 animate-fadeIn">
                                                     <div>
-                                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Second Button Label</label>
+                                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Second Button Label</label>
                                                         <input
                                                             type="text"
                                                             value={fields.ctaSecondaryButtonText || ''}
                                                             onChange={(e) => updateField('ctaSecondaryButtonText', e.target.value)}
                                                             placeholder="Contact Us"
-                                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white font-bold"
+                                                            className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white font-bold"
                                                         />
                                                     </div>
                                                     <div>
-                                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Second Button URL</label>
+                                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Second Button URL</label>
                                                         <input
                                                             type="text"
                                                             value={fields.ctaSecondaryButtonUrl || ''}
                                                             onChange={(e) => updateField('ctaSecondaryButtonUrl', e.target.value)}
                                                             placeholder="https://example.com/contact"
-                                                            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white"
+                                                            className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs dark:text-white"
                                                         />
                                                     </div>
                                                 </div>
@@ -2885,102 +2626,102 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
 
 
                             {/* Footer & Company Details */}
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-                                <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                    <Building2 className="h-3.5 w-3.5 mr-1.5 text-slate-400" /> Footer Info & Social Links
+                            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                                <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center">
+                                    <Building2 className="h-3.5 w-3.5 mr-1.5 text-slate-500 dark:text-slate-400" /> Footer Info & Social Links
                                 </h4>
                                 <div className="space-y-2">
                                     <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Company Name</label>
+                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Company Name</label>
                                         <input
                                             type="text"
                                             value={fields.companyName || ''}
                                             onChange={(e) => updateField('companyName', e.target.value)}
                                             placeholder="Optional (leave blank to hide)"
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-semibold"
+                                            className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs dark:text-white font-semibold"
                                         />
                                     </div>
                                     <div className="grid grid-cols-2 gap-2">
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Facebook</label>
+                                            <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Facebook</label>
                                             <input
                                                 type="text"
                                                 value={fields.facebookUrl || ''}
                                                 onChange={(e) => updateField('facebookUrl', e.target.value)}
-                                                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white"
+                                                className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs dark:text-white"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">LinkedIn</label>
+                                            <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">LinkedIn</label>
                                             <input
                                                 type="text"
                                                 value={fields.linkedinUrl || ''}
                                                 onChange={(e) => updateField('linkedinUrl', e.target.value)}
-                                                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white"
+                                                className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs dark:text-white"
                                             />
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-2 gap-2">
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">Instagram</label>
+                                            <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">Instagram</label>
                                             <input
                                                 type="text"
                                                 value={fields.instagramUrl || ''}
                                                 onChange={(e) => updateField('instagramUrl', e.target.value)}
                                                 placeholder="https://instagram.com"
-                                                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white"
+                                                className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs dark:text-white"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 mb-1 font-semibold">TikTok</label>
+                                            <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">TikTok</label>
                                             <input
                                                 type="text"
                                                 value={fields.tiktokUrl || ''}
                                                 onChange={(e) => updateField('tiktokUrl', e.target.value)}
                                                 placeholder="https://tiktok.com/@..."
-                                                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white"
+                                                className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs dark:text-white"
                                             />
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] text-slate-400 mb-1 font-semibold">YouTube</label>
+                                        <label className="block text-[10px] text-slate-500 dark:text-slate-400 mb-1 font-semibold">YouTube</label>
                                         <input
                                             type="text"
                                             value={fields.youtubeUrl || ''}
                                             onChange={(e) => updateField('youtubeUrl', e.target.value)}
                                             placeholder="https://youtube.com"
-                                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white"
+                                            className="w-full bg-slate-50 border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs dark:text-white"
                                         />
                                     </div>
                                 </div>
                             </div>
                         </div>
                     ) : (
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-                            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center">
-                                <Code className="h-3.5 w-3.5 mr-1.5 text-indigo-400" /> HTML Code Editor
+                        <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+                            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center">
+                                <Code className="h-3.5 w-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> HTML Code Editor
                             </h4>
                             <textarea
                                 rows={28}
                                 value={value}
                                 onChange={(e) => onChange(e.target.value)}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500 leading-relaxed"
+                                className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl p-4 text-xs font-mono text-slate-900 dark:text-slate-200 focus:outline-none focus:border-indigo-500 leading-relaxed"
                             />
                         </div>
                     )}
                 </div>
 
                 {/* Right Side: Instant Live Mobile / Desktop Email Preview */}
-                <div className="xl:col-span-7 2xl:col-span-8 bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-start overflow-hidden min-h-[600px]">
-                    <div className="w-full flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+                <div className="xl:col-span-7 2xl:col-span-8 bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-start overflow-hidden min-h-[600px]">
+                    <div className="w-full flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 mb-3">
                         <div className="flex items-center space-x-2">
-                            <span className="text-xs font-extrabold text-white flex items-center">
-                                <Eye className="h-4 w-4 mr-1.5 text-indigo-400" /> Real-Time Live Preview
+                            <span className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center">
+                                <Eye className="h-4 w-4 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Real-Time Live Preview
                             </span>
                             <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center space-x-1 ${
                                 (fields.theme || previewTheme) === 'dark'
-                                    ? 'bg-indigo-950/80 text-indigo-300 border border-indigo-700/50'
-                                    : 'bg-amber-950/40 text-amber-300 border border-amber-700/40'
+                                    ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-700/50'
+                                    : 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/40'
                             }`}>
                                 {(fields.theme || previewTheme) === 'dark' ? (
                                     <>
@@ -2995,7 +2736,7 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                 )}
                             </span>
                         </div>
-                        <span className="text-[10px] text-slate-400 bg-slate-800 px-2.5 py-0.5 rounded-full font-semibold">
+                        <span className="text-[10px] text-slate-600 dark:text-slate-400 bg-white border border-slate-200 dark:border-transparent dark:bg-slate-800 px-2.5 py-0.5 rounded-full font-semibold">
                             {previewDevice === 'mobile' ? 'Mobile View (375px)' : `Desktop View (${fields.templateWidth || '760'}px)`}
                         </span>
                     </div>
@@ -3043,21 +2784,21 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
 
             {/* Template Selection Modal */}
             {isTemplateModalOpen && templates && templates.length > 0 && (
-                <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full flex flex-col overflow-hidden shadow-2xl space-y-4 p-6">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <h3 className="font-extrabold text-white text-base flex items-center">
-                                <LayoutTemplate className="h-5 w-5 mr-2 text-indigo-400" /> Choose Pre-Designed Template
+                <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full flex flex-col overflow-hidden shadow-2xl space-y-4 p-6">
+                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                            <h3 className="font-extrabold text-slate-900 dark:text-white text-base flex items-center">
+                                <LayoutTemplate className="h-5 w-5 mr-2 text-indigo-600 dark:text-indigo-400" /> Choose Pre-Designed Template
                             </h3>
                             <button
                                 type="button"
                                 onClick={() => setIsTemplateModalOpen(false)}
-                                className="text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800"
+                                className="text-slate-500 hover:text-slate-900 bg-slate-100 dark:text-slate-400 dark:hover:text-white p-1 rounded-lg dark:bg-slate-800"
                             >
                                 <X className="h-5 w-5" />
                             </button>
                         </div>
-                        <p className="text-xs text-slate-300">
+                        <p className="text-xs text-slate-600 dark:text-slate-300">
                             Select an email template to populate both the visual builder fields and email subject:
                         </p>
 
@@ -3071,26 +2812,26 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                         }
                                         setIsTemplateModalOpen(false);
                                     }}
-                                    className="p-4 rounded-xl border border-slate-700/80 bg-slate-800/60 hover:bg-slate-800 hover:border-indigo-500 cursor-pointer transition space-y-2 group"
+                                    className="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-800/60 dark:hover:bg-slate-800 hover:border-indigo-500 cursor-pointer transition space-y-2 group"
                                 >
                                     <div className="flex items-center justify-between">
-                                        <span className="text-xs font-extrabold text-white group-hover:text-indigo-300 transition">
+                                        <span className="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition">
                                             {t.name}
                                         </span>
                                         {t.is_default && (
-                                            <span className="text-[9px] bg-emerald-500/20 text-emerald-400 font-semibold px-1.5 py-0.5 rounded border border-emerald-500/30">
+                                            <span className="text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-400 font-semibold px-1.5 py-0.5 rounded dark:border-emerald-500/30">
                                                 Default
                                             </span>
                                         )}
                                     </div>
-                                    <div className="text-[11px] text-slate-400 font-mono truncate">
+                                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate">
                                         Subject: {t.subject_template || 'No default subject'}
                                     </div>
                                     <div className="flex items-center justify-between pt-1">
-                                        <span className="text-[10px] text-indigo-400 capitalize">
+                                        <span className="text-[10px] text-indigo-600 dark:text-indigo-400 capitalize">
                                             Category: {t.category || 'Newsletter'}
                                         </span>
-                                        <span className="text-[11px] font-bold text-indigo-400 group-hover:underline flex items-center">
+                                        <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:underline flex items-center">
                                             Apply <Check className="h-3.5 w-3.5 ml-1" />
                                         </span>
                                     </div>
@@ -3103,48 +2844,48 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
 
             {/* Save as Reusable Template Modal */}
             {isSaveModalOpen && (
-                <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-                        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+                        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                             <div className="flex items-center space-x-2.5">
-                                <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">
                                     <BookmarkPlus className="h-5 w-5" />
                                 </div>
                                 <div>
-                                    <h3 className="font-extrabold text-white text-base">Save as Reusable Template</h3>
-                                    <p className="text-[11px] text-slate-400">Keep base template clean &amp; save this content separately</p>
+                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-base">Save as Reusable Template</h3>
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Keep base template clean &amp; save this content separately</p>
                                 </div>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setIsSaveModalOpen(false)}
-                                className="text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800"
+                                className="text-slate-500 hover:text-slate-900 bg-slate-100 dark:text-slate-400 dark:hover:text-white p-1 rounded-lg dark:bg-slate-800"
                             >
                                 <X className="h-5 w-5" />
                             </button>
                         </div>
 
-                        <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3 text-xs text-emerald-300 leading-relaxed">
+                        <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/20 rounded-xl p-3 text-xs dark:text-emerald-300 leading-relaxed">
                             💡 <strong>Reusable Content Template:</strong> This saves your customized headlines, articles, banners, colors, and buttons into your Template Library. Your original base template remains unchanged.
                         </div>
 
                         {saveSuccessMessage && (
-                            <div className="p-3 bg-emerald-500/20 border border-emerald-500/40 rounded-xl text-xs font-semibold text-emerald-300 flex items-center space-x-2">
-                                <Check className="h-4 w-4 shrink-0 text-emerald-400" />
+                            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 dark:bg-emerald-500/20 dark:border-emerald-500/40 rounded-xl text-xs font-semibold dark:text-emerald-300 flex items-center space-x-2">
+                                <Check className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                                 <span>{saveSuccessMessage}</span>
                             </div>
                         )}
 
                         {saveErrorMessage && (
-                            <div className="p-3 bg-rose-500/20 border border-rose-500/40 rounded-xl text-xs font-semibold text-rose-300 flex items-center space-x-2">
-                                <X className="h-4 w-4 shrink-0 text-rose-400" />
+                            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/20 dark:border-rose-500/40 rounded-xl text-xs font-semibold dark:text-rose-300 flex items-center space-x-2">
+                                <X className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
                                 <span>{saveErrorMessage}</span>
                             </div>
                         )}
 
                         <form onSubmit={handleSaveAsTemplate} className="space-y-3.5">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     New Template Name *
                                 </label>
                                 <input
@@ -3153,12 +2894,12 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                     value={saveTemplateName}
                                     onChange={(e) => setSaveTemplateName(e.target.value)}
                                     placeholder="e.g. October Edition - Tech Digest"
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 font-semibold"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500 font-semibold"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     Default Subject Line (Optional)
                                 </label>
                                 <input
@@ -3166,18 +2907,18 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                     value={saveTemplateSubject}
                                     onChange={(e) => setSaveTemplateSubject(e.target.value)}
                                     placeholder="e.g. ⚡ What's New This Month"
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     Category
                                 </label>
                                 <select
                                     value={saveTemplateCategory}
                                     onChange={(e) => setSaveTemplateCategory(e.target.value)}
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-white border border-slate-300 text-slate-900 dark:bg-slate-800 dark:border-slate-700 rounded-xl px-3 py-2 text-xs dark:text-white focus:outline-none focus:border-indigo-500"
                                 >
                                     <option value="newsletter">Newsletter</option>
                                     <option value="promotion">Promotion / Special Offer</option>
@@ -3186,11 +2927,11 @@ export default function VisualNewsletterEditor({ value, onChange, templates = []
                                 </select>
                             </div>
 
-                            <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-800">
+                            <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setIsSaveModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 text-xs font-semibold"
                                 >
                                     Cancel
                                 </button>
